@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built in Brick | We rebuild houses out of bricks</title>
+<meta name="description" content="A dad, a kid, and a garage full of bricks. Send us a video of your house and we turn it into a custom brick model you get to build. You see the design before you pay.">
+<meta property="og:title" content="Built in Brick | We rebuild houses out of bricks">
+<meta property="og:description" content="Send a video of your house. We design it in bricks and send you the picture before you pay for anything.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f6f1e7'/><rect x='6' y='13' width='9' height='5' fill='%23b5503a'/><rect x='16' y='13' width='10' height='5' fill='%232c2a26'/><rect x='6' y='19' width='13' height='5' fill='%232c2a26'/><rect x='20' y='19' width='6' height='5' fill='%23b5503a'/></svg>">
+<style>
+  :root{
+    --paper:#f6f1e7; --card:#fffcf6; --ink:#2c2a26; --soft:#6b6459; --dim:#9a9184;
+    --line:#e2d8c7; --brick:#b5503a; --brick-dark:#96402e; --blue:#2f5d8c; --moss:#5f7355;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:17px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.12}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:800px}
+  .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+  .graph{background-image:linear-gradient(#eee6d6 1px,transparent 1px),linear-gradient(90deg,#eee6d6 1px,transparent 1px);background-size:26px 26px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:20px}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .mark{width:28px;height:28px;flex:0 0 28px;display:block}
+  .logo b{font-size:18px;font-weight:800;letter-spacing:-.01em;display:block}
+  .logo b i{color:var(--brick);font-style:normal}
+  .logo span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-top:1px}
+  nav.links{display:flex;align-items:center;gap:22px}
+  nav.links a{color:var(--soft);text-decoration:none;font-size:14.5px;font-weight:600}
+  nav.links a:hover{color:var(--ink)}
+  .navcta{background:var(--brick);color:#fff !important;padding:10px 18px;border-radius:5px;font-weight:700;font-size:14px;text-decoration:none}
+  .navcta:hover{background:var(--brick-dark)}
+
+  .hero{padding:64px 0 52px;display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brick);background:#fbf0ea;border:1px solid #eccfc2;padding:7px 12px;border-radius:20px;margin-bottom:20px}
+  .dot{width:6px;height:6px;background:var(--brick);border-radius:50%;display:block}
+  .hero h1{font-size:48px;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--brick)}
+  .hero p.lead{color:var(--soft);font-size:18px;max-width:48ch;margin-bottom:26px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;background:var(--brick);color:#fff;padding:15px 28px;border-radius:5px;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--brick-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #cfc3ae}
+  .btn.ghost:hover{background:#efe7d8;color:var(--ink);border-color:var(--ink)}
+  .proof{display:flex;gap:20px;margin-top:24px;flex-wrap:wrap}
+  .proof div{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-left:10px;border-left:2px solid var(--line)}
+  .heroart{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);box-shadow:0 14px 34px rgba(90,70,40,.10)}
+  .artslot{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:2}
+  .artslot .x{color:var(--brick)}
+  .heroart .cap{border-top:1px solid var(--line);padding:11px 16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:#faf5ec}
+
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:18px 24px}
+  .strip div{font-size:13.5px;color:var(--soft)}
+  .strip strong{display:block;color:var(--ink);font-size:14px;margin-bottom:1px}
+
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  h2{font-size:33px;margin-bottom:12px}
+  .dek{color:var(--soft);font-size:17px;max-width:64ch;margin-bottom:32px}
+
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:26px}
+  .step .n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--brick);margin-bottom:10px;display:block}
+  .step h3{font-size:19px;margin-bottom:8px}
+  .step p{color:var(--soft);font-size:15.5px}
+  .step .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;display:block}
+
+  .videoslot{background:#eff4f9;border:1px solid #cfdcea;border-radius:8px;padding:26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;margin-bottom:30px}
+  .videoslot .cam{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .videoslot h3{font-size:19px;margin-bottom:6px}
+  .videoslot p{color:#4e5c6b;font-size:15.5px;max-width:70ch}
+  .vidlist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .vidlist div{font-size:14.5px;color:#4e5c6b;padding-left:24px;position:relative}
+  .vidlist div b{color:var(--ink)}
+  .vidlist div::before{content:"\2192";position:absolute;left:0;color:var(--blue);font-weight:700}
+
+  .product{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .specs{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+  .specs div{display:flex;justify-content:space-between;gap:18px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:15px}
+  .specs div:last-child{border-bottom:0}
+  .specs div:nth-child(even){background:#faf5ec}
+  .specs span:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:2px}
+  .specs span:last-child{font-weight:600;text-align:right}
+
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px 26px;position:relative}
+  .price.hi{border-color:var(--brick);box-shadow:0 10px 26px rgba(181,80,58,.10)}
+  .flag{position:absolute;top:-11px;left:24px;background:var(--brick);color:#fff;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:3px;font-weight:700}
+  .price h3{font-size:21px;margin-bottom:3px}
+  .price .amt{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:14px 0 3px}
+  .price .amt small{font-size:14px;font-weight:600;color:var(--dim);letter-spacing:0;display:block;margin-top:7px}
+  .price .sub{color:var(--soft);font-size:15px;margin-bottom:16px}
+  .price ul{list-style:none;border-top:1px solid var(--line);padding-top:14px}
+  .price li{padding:7px 0 7px 24px;position:relative;font-size:15px;color:#4a453d}
+  .price li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:2px;background:var(--brick)}
+  .price .btn{width:100%;text-align:center;margin-top:20px;padding:14px}
+  .pricenote{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);padding:18px 22px;font-size:15px;color:var(--soft);border-radius:0 6px 6px 0}
+  .pricenote b{color:var(--ink)}
+
+  .moments{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .moment{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+  .moment h3{font-size:16.5px;margin-bottom:6px}
+  .moment p{color:var(--soft);font-size:14.5px}
+
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .gal .ph{aspect-ratio:1/1;border:1px dashed #d6c9b2;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--card)}
+  .galnote{color:var(--dim);font-size:14px;margin-top:14px}
+
+  .formwrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px;box-shadow:0 10px 26px rgba(90,70,40,.06)}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{margin-bottom:17px}
+  label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+  label .req{color:var(--brick)}
+  label .opt{color:var(--dim);font-weight:500}
+  .hint{font-weight:400;color:var(--soft);font-size:13px;margin-top:5px}
+  input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d8cbb6;border-radius:5px;background:#fff;font:15.5px/1.4 inherit;color:var(--ink)}
+  input::placeholder,textarea::placeholder{color:#a89d8d}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,93,140,.14)}
+  textarea{min-height:100px;resize:vertical}
+  .choice{display:flex;gap:10px;flex-wrap:wrap}
+  .choice label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8cbb6;border-radius:5px;padding:11px 14px;margin:0;font-size:14.5px;font-weight:500;cursor:pointer}
+  .choice input{width:auto;padding:0;margin:0}
+  .submit{width:100%;padding:16px;font-size:16px;margin-top:6px}
+  .fine{font-size:13px;color:var(--dim);margin-top:14px;text-align:center}
+  .amsg{display:none;padding:14px 16px;border-radius:6px;font-size:15px;margin-bottom:18px;border:1px solid}
+  .amsg.ok{display:block;background:#eef4e9;border-color:#b9cbaa;color:#3d5030}
+  .amsg.err{display:block;background:#fbeee9;border-color:#e3b3a4;color:#96402e}
+  #startform.done .hide-on-done{display:none}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;font-weight:700;font-size:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--brick);font-size:20px;line-height:1}
+  details[open] summary::after{content:"\2013"}
+  details p{color:var(--soft);font-size:15.5px;margin-top:10px;max-width:72ch}
+
+  .pol h3{font-size:17px;margin:24px 0 8px}
+  .pol h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--brick);margin-right:9px}
+  .pol p{color:var(--soft);font-size:15px;margin-bottom:10px;max-width:78ch}
+  .pol ul{list-style:none;margin-bottom:10px}
+  .pol li{color:var(--soft);font-size:15px;padding:5px 0 5px 22px;position:relative}
+  .pol li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:2px;background:var(--brick)}
+  .pol b{color:var(--ink)}
+  .pol .box{border:1px solid var(--line);border-left:3px solid var(--blue);background:#f2f6fa;padding:16px 20px;border-radius:0 6px 6px 0;margin:16px 0}
+  .pol .box p{margin:0;font-size:14.5px;color:#4e5c6b}
+
+  footer{border-top:1px solid var(--line);background:#f1ebdf;padding:38px 0 44px;color:var(--soft);font-size:14px}
+  footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;margin-bottom:26px}
+  footer h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:11px}
+  footer a{display:block;color:var(--soft);text-decoration:none;padding:4px 0;font-size:14px}
+  footer a:hover{color:var(--brick)}
+  footer .dis{font-size:12px;line-height:1.65;border-top:1px solid #e0d6c3;padding-top:18px;max-width:84ch;color:#8d8375}
+
+  @media(max-width:900px){
+    nav.links a:not(.navcta){display:none}
+    .hero{grid-template-columns:1fr;padding:40px 0;gap:30px}
+    .hero h1{font-size:35px}
+    .steps,.prices,.moments,.gal,.product{grid-template-columns:1fr}
+    .gal{grid-template-columns:1fr 1fr}
+    .strip .wrap{grid-template-columns:1fr 1fr;gap:14px}
+    .frow,.vidlist{grid-template-columns:1fr}
+    .formwrap{padding:22px 18px}
+    h2{font-size:27px}
+    section{padding:44px 0}
+    .videoslot{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1" y="9" width="12" height="6" rx="1" fill="#b5503a"/>
+        <rect x="15" y="9" width="12" height="6" rx="1" fill="#2c2a26"/>
+        <rect x="1" y="17" width="16" height="6" rx="1" fill="#2c2a26"/>
+        <rect x="19" y="17" width="8" height="6" rx="1" fill="#b5503a"/>
+      </svg>
+      <div>
+        <b>Built in <i>Brick</i></b>
+        <span>Dad, kid, garage</span>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#video">The video</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="navcta" href="#start">Send your house</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero" id="top">
+  <div>
+    <div class="tag"><span class="dot"></span>Taking builds for December</div>
+    <h1>We rebuild houses <em>out of bricks.</em></h1>
+    <p class="lead">I'm a dad with a kid, a garage, and an unreasonable number of bricks. Send us a short video of your house and we'll turn it into a model you actually get to build. You see the design before you pay for anything.</p>
+    <div class="btns">
+      <a class="btn" href="#start">Send your house</a>
+      <a class="btn ghost" href="#video">How to film it</a>
+    </div>
+    <div class="proof">
+      <div>800 to 1,200 pieces</div>
+      <div>Design first, payment after</div>
+      <div>Built one at a time</div>
+    </div>
+  </div>
+  <div class="heroart">
+    <!-- Replace with the first real render when it exists. -->
+    <div class="artslot graph">First approved build<br><span class="x">goes right here</span></div>
+    <div class="cap">House 001 &middot; in design now</div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div><strong>Two people, one garage</strong>Not a factory. Not a warehouse.</div>
+    <div><strong>You approve it first</strong>Nothing charged until you say go</div>
+    <div><strong>Real bricks</strong>New and used, sorted by build stage</div>
+    <div><strong>Nerdy about details</strong>The dormer, the porch, the house number</div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="mono" style="margin-bottom:12px">01 &middot; How it works</div>
+    <h2>Here's the whole thing</h2>
+    <p class="dek">It's genuinely simple, and the part that matters most is that you get to look before you spend.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="n">Step one</span>
+        <h3>Send us the place</h3>
+        <p>A street address, a listing link, or a handful of photos will get us started. If you can manage a slow walk-around video, even better, that's what makes the model accurate. I'll tell you exactly what to film below, it takes about a minute.</p>
+      </div>
+      <div class="step">
+        <span class="n">Step two</span>
+        <h3>We build it in software</h3>
+        <p>Your house gets rebuilt brick by brick on a 32 by 32 base. Roofline, window spacing, the porch, the chimney, that one crooked dormer. Then we check the whole thing so nothing floats and nothing collides, because a model that falls apart mid-build is a bad evening for everybody.</p>
+      </div>
+      <div class="step">
+        <span class="n">Step three</span>
+        <h3>You look at it</h3>
+        <p>We send you a picture of the finished design. Tell us what's off and we fix it, one round of changes is included. Nothing is charged until you're happy with it. If it's not right at all, you walk and you owe nothing.</p>
+      </div>
+      <div class="step">
+        <span class="n">Step four</span>
+        <h3>Then you build it</h3>
+        <p>Full kit shows up sorted and bagged by stage with a printed booklet, or the digital plan lands in your inbox as a PDF with the parts list. Either way, you get an evening at the table with something to show for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="mono" style="margin-bottom:12px">02 &middot; The video</div>
+    <h2>If you can, send a video</h2>
+    <p class="dek">This is the single most useful thing you can give us, and it costs you about a minute of walking around your own house.</p>
+    <div class="videoslot">
+      <div class="cam">&#9654;</div>
+      <div>
+        <h3>One slow lap. That's it.</h3>
+        <p>Stand across the street or back far enough that the whole house fits in frame, roof included. Phone held sideways if you can. Walk the whole way around slowly, and pause for a few seconds on each side so we can actually see it.</p>
+        <div class="vidlist">
+          <div><b>Front, straight on.</b> Whole house, roof to foundation.</div>
+          <div><b>Both sides.</b> Slow pan, no rushing.</div>
+          <div><b>The back.</b> This is the side everyone forgets.</div>
+          <div><b>Details.</b> Door, porch, chimney, house number.</div>
+        </div>
+        <p style="margin-top:16px">Don't zoom, don't add music, don't worry about looking professional. Daylight helps. A boring, steady video is perfect. Drop it in Google Drive or iCloud and paste the link in the form below. All you've got is a Zillow link? Send it and we'll work with it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="wrap product">
+    <div>
+      <div class="mono" style="margin-bottom:12px">03 &middot; The model</div>
+      <h2>What you actually get</h2>
+      <p class="dek">One product, done properly. We're not going to sell you a knife block or a phone stand. Every order gets the same real design work on the same base size, checked so it actually builds.</p>
+      <p class="dek" style="margin-bottom:0">Houses, cabins and other buildings are our bread and butter. Pets and one-off landmarks we quote separately, because that's a different puzzle and we'd rather be honest about it than guess.</p>
+    </div>
+    <div class="specs">
+      <div><span>Base</span><span>32 x 32 studs</span></div>
+      <div><span>Footprint</span><span>About 5 x 5 inches</span></div>
+      <div><span>Pieces</span><span>800 to 1,200</span></div>
+      <div><span>Build time</span><span>One evening, give or take</span></div>
+      <div><span>Colours</span><span>Matched to your photos</span></div>
+      <div><span>Full kit includes</span><span>Sorted parts + printed booklet</span></div>
+      <div><span>Digital plan includes</span><span>PDF instructions + parts list</span></div>
+      <div><span>Bricks</span><span>New and used, brand compatible</span></div>
+      <div><span>Designed by</span><span>A human, with a computer helping</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="mono" style="margin-bottom:12px">04 &middot; Pricing</div>
+    <h2>Two ways to take it home</h2>
+    <p class="dek">Same design work either way. The only question is whether we hunt down the parts or you do.</p>
+    <div class="prices">
+      <div class="price">
+        <h3>Digital plan</h3>
+        <div class="amt">$139<small>Sent to your email</small></div>
+        <div class="sub">For people who are already deep in the hobby and have bins to prove it.</div>
+        <ul>
+          <li>Your house designed in bricks</li>
+          <li>You approve the design before delivery</li>
+          <li>PDF instructions, step by step</li>
+          <li>Complete parts list, ready to order</li>
+          <li>No shipping, no deadline</li>
+        </ul>
+        <a class="btn ghost" href="#start" data-plan="digital">Get the PDF</a>
+      </div>
+      <div class="price hi">
+        <span class="flag">Most ordered</span>
+        <h3>Full kit</h3>
+        <div class="amt">$349<small>Plus shipping</small></div>
+        <div class="sub">Every brick in the box, sorted, so you can just sit down and build.</div>
+        <ul>
+          <li>Design work and approval included</li>
+          <li>Every brick sourced for you</li>
+          <li>Bagged by build stage</li>
+          <li>Printed full-colour booklet</li>
+          <li>Ships to your door</li>
+        </ul>
+        <a class="btn" href="#start" data-plan="kit">Order the kit</a>
+      </div>
+    </div>
+    <div class="pricenote">
+      <b>How the money works.</b> Send the address, look at the design, then decide. Nothing is charged until you approve it. One round of changes is included, extra rounds are $15 and we'll always ask first. Full kits need to be ordered by December 10 to land before Christmas. Digital plans can be ordered right up to December 22.
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="mono" style="margin-bottom:12px">05 &middot; What people send us</div>
+    <h2>The houses people pick</h2>
+    <p class="dek">Almost always it's a house that's about to belong to somebody else. Sometimes it's a cabin, a church, or the shop a family ran for thirty years. Same idea every time: it existed, and you'd like it back on a shelf.</p>
+    <div class="moments">
+      <div class="moment"><h3>The house that sold</h3><p>Parents moved out, keys changed hands. Now it's a thing you can actually hold.</p></div>
+      <div class="moment"><h3>Closing gift</h3><p>New keys, new build. Beats another bottle of wine, and we say that as people who like wine.</p></div>
+      <div class="moment"><h3>The first house</h3><p>Bad kitchen, good memories. Anniversary, new home, or both at once.</p></div>
+      <div class="moment"><h3>In memory</h3><p>The house somebody grew up in, or the one they shared for forty years. Something quiet to keep.</p></div>
+      <div class="moment"><h3>Retirement</h3><p>Thirty years at one address, then a smaller place. The old one doesn't have to disappear.</p></div>
+      <div class="moment"><h3>The cabin</h3><p>The lake place. The camp. The building that never shows up on a listing but everyone in the family knows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="mono" style="margin-bottom:12px">06 &middot; Builds</div>
+    <h2>On the bench</h2>
+    <p class="dek">We're new at this and we're not going to fake a portfolio. Finished builds go up here as they get done. The first ones are being designed right now, which is also why you're getting a fair price.</p>
+    <div class="gal">
+      <div class="ph">Build 001<br>in design</div>
+      <div class="ph">Build 002<br>in design</div>
+      <div class="ph">Build 003<br>in the queue</div>
+    </div>
+    <p class="galnote">Want to see what's on the bench before you order? Just ask in the form and we'll send whatever's in progress that week.</p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap narrow">
+    <div class="mono" style="margin-bottom:12px">07 &middot; Start here</div>
+    <h2>Send us your house</h2>
+    <p class="dek">Takes about three minutes. We'll come back to you within a day, usually faster, and tell you what we still need.</p>
+    <div class="formwrap">
+      <div id="msg" class="amsg"></div>
+      <form id="startform" novalidate>
+        <div class="hide-on-done">
+          <div class="frow">
+            <div class="field">
+              <label for="name">Your name <span class="req">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="req">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="phone">Phone <span class="opt">optional</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="occasion">What's the occasion?</label>
+              <select id="occasion" name="occasion">
+                <option value="">Pick one, or skip it</option>
+                <option>Gift for someone</option>
+                <option>Family home sold or selling</option>
+                <option>Closing gift</option>
+                <option>Anniversary</option>
+                <option>New home</option>
+                <option>In memory</option>
+                <option>Retirement</option>
+                <option>Building it for myself</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="place_type">What are we building? <span class="req">*</span></label>
+            <div class="choice">
+              <label><input type="radio" name="place_type" value="House" checked> A house</label>
+              <label><input type="radio" name="place_type" value="Cabin or camp"> A cabin or camp</label>
+              <label><input type="radio" name="place_type" value="Other building"> Another building</label>
+              <label><input type="radio" name="place_type" value="Pet or place"> A pet or a place</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="address">Address or listing link <span class="req">*</span></label>
+            <input id="address" name="address" type="text" placeholder="123 Main St, Minneapolis MN, or paste a listing URL">
+            <div class="hint">If the listing is gone, the address alone is enough to start.</div>
+          </div>
+          <div class="field">
+            <label for="assets">Video or photo link <span class="opt">the most useful thing you can send</span></label>
+            <input id="assets" name="assets" type="text" placeholder="Google Drive, iCloud, YouTube, Dropbox, whatever's easiest">
+            <div class="hint">Make it public so we can open it. No link yet? Send the form anyway and we'll tell you exactly what to shoot.</div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="wants">PDF plans or full kit?</label>
+              <select id="wants" name="wants">
+                <option value="Not sure yet">Not sure yet, help me pick</option>
+                <option value="Digital plan">Digital plan, $139</option>
+                <option value="Full kit">Full kit, $349 plus shipping</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="deadline">Need it by a date?</label>
+              <input id="deadline" name="deadline" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Details we shouldn't miss</label>
+            <textarea id="notes" name="notes" placeholder="House numbers, the tree out front, the porch swing, the colour of the door, the thing everyone in the family would notice. This is our favourite part, so don't hold back."></textarea>
+          </div>
+          <button class="btn submit hide-on-done" type="submit" id="sendbtn">Send it</button>
+          <p class="fine hide-on-done">Your details go to the two of us and nowhere else. No charge until you approve a design.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap narrow">
+    <div class="mono" style="margin-bottom:12px">08 &middot; Questions</div>
+    <h2>Things people ask</h2>
+    <details><summary>Is this real LEGO?</summary><p>Real building bricks, new and used, and everything is compatible with the major brands including LEGO. We're not affiliated with or endorsed by any brick maker and we don't pretend to be. Some of the bricks are brand new, some had a previous life in somebody else's collection. Both work the same.</p></details>
+    <details><summary>What if I don't like the design?</summary><p>Then you don't pay for a kit. One round of changes is included in the price and that usually sorts it. If it still isn't right, say so and we'll stop, no charge and no hard feelings. We'd rather lose the order than build you something you don't want.</p></details>
+    <details><summary>How accurate is the model, honestly?</summary><p>Faithful, not a survey. Roofline, proportions, window layout, porch, chimney, and whatever details you point out. There are real piece limits, so a five-window wall might become four. Anything we simplified gets called out in the design we send you, so nothing is a surprise later.</p></details>
+    <details><summary>How long does it take?</summary><p>Design and approval is usually a few days, depending on how many builds are ahead of you. Then sourcing and sorting parts, which is the slow part, call it one to two weeks. Full kits need to be ordered by December 10 for Christmas delivery. Digital plans can go right up to December 22.</p></details>
+    <details><summary>What's the difference between the PDF plan and the kit?</summary><p>The PDF plan is the instructions and the parts list. You order the parts yourself or build from what you already have. It's $139 and it's a good deal if you're the kind of person with sorted bins in the basement. The full kit is $349 plus shipping, and it's every brick, sorted into bags by build stage, with a printed booklet, so you can just sit down and build.</p></details>
+    <details><summary>Can I send a Zillow link instead of photos?</summary><p>Yes, and it's a great place to start. Listing photos usually skip the sides and the back of the house though, so for the final design we'll either want a walk-around video or a fresh set of photos. We'll tell you exactly which angles we're missing.</p></details>
+    <details><summary>Do you ship outside the US?</summary><p>Ask first and you'll get an honest number instead of a guess. Shipping internationally is doable, it's just not something we want to promise blindly.</p></details>
+    <details><summary>Who actually makes this?</summary><p>Two of us. I'm the dad, I do the design work and the ordering. My kid helps with sorting and quality checking, which mostly means telling me when something looks wrong, and being right about it. Everything is designed at our kitchen table, not in a factory.</p></details>
+  </div>
+</section>
+
+<section id="policies">
+  <div class="wrap pol">
+    <div class="mono" style="margin-bottom:12px">09 &middot; The fine print</div>
+    <h2>Policies, in plain English</h2>
+    <p class="dek">No charge until you approve a design. Here's exactly how ordering, shipping, changes and refunds work. Last updated November 3, 2026.</p>
+
+    <h3><span>01</span>Design approval comes first</h3>
+    <p>Every build starts with a design, and we send it to you as a picture. <b>You pay for the build only after you approve that design.</b> A reply saying "approved" is enough. That's what starts production.</p>
+
+    <h3><span>02</span>Changes</h3>
+    <ul>
+      <li>One round of changes is included. Extra rounds are $15 each and we always ask before starting one.</li>
+      <li>Changes cover colour, detail, and anything we got wrong. They don't cover swapping to a different house after approval.</li>
+      <li>If the design isn't right and you'd rather stop, just say so. No charge.</li>
+    </ul>
+
+    <h3><span>03</span>Shipping and the cutoff</h3>
+    <ul>
+      <li>United States first. Ask before ordering from outside the US and you'll get a real number.</li>
+      <li>Full kits must be ordered by <b>December 10</b> to arrive before Christmas. Turnaround is a few days for design, then one to two weeks for sourcing and sorting.</li>
+      <li>Digital plans arrive by email and can be ordered up to <b>December 22</b>.</li>
+      <li>Shipping cost is shown before you pay.</li>
+    </ul>
+    <div class="box"><p>If a deadline is at risk because of something on our end, you hear it from us before the deadline, not after. Then you choose: wait, switch to the digital plan, or cancel for a full refund.</p></div>
+
+    <h3><span>04</span>Missing or damaged parts</h3>
+    <p>Every kit gets packed by hand and checked against the parts list. If something's missing or shows up cracked, tell us within 30 days with a photo and we'll ship the replacement at our cost. Please don't mail us a single brick, that's just postage for everybody.</p>
+
+    <h3><span>05</span>Cancellations and refunds</h3>
+    <ul>
+      <li><b>Before you approve the design:</b> cancel anytime, no charge.</li>
+      <li><b>After approval, before shipping:</b> full refund minus any parts already ordered for your build. We'll give you the exact number before you decide.</li>
+      <li><b>After a full kit ships:</b> it's custom made for your house, so it isn't returnable for a change of mind. Damage or defects are always covered.</li>
+      <li><b>Digital plans:</b> the PDF arrives instantly, so it isn't refundable once delivered. If a file is broken or won't open, we'll send a fixed copy straight away.</li>
+    </ul>
+
+    <h3><span>06</span>What the kit actually is</h3>
+    <p>New and used authentic building bricks, sorted by build stage, with a printed instruction booklet, on a 32x32 base, about 800 to 1,200 pieces. Bricks are compatible with the major building-brick brands. <b>Built in Brick is not affiliated with, sponsored, or endorsed by any brick manufacturer.</b> Designs are faithful to your photos rather than survey accurate, and anything we simplified is flagged in the design you approve.</p>
+
+    <h3><span>07</span>Your photos and your address</h3>
+    <ul>
+      <li>Photos and video are used to design your model and nothing else. You confirm you have the right to share them.</li>
+      <li>We never publish your build, your address, or your photos without asking and getting a yes.</li>
+      <li>We don't sell your information and we don't add you to a mailing list you didn't ask for.</li>
+      <li>Ask us to delete your photos, address and order record and we'll do it within 30 days. We keep only what accounting and tax records require.</li>
+    </ul>
+
+    <h3><span>08</span>Reaching us</h3>
+    <p>Email <a href="mailto:build@builtinbrick.com" style="color:var(--brick);font-weight:600">build@builtinbrick.com</a>. One of us reads it, usually the same day. If something's wrong with an order, that address is the fastest way to fix it.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div style="font-weight:800;font-size:18px;color:var(--ink)">Built in <span style="color:var(--brick)">Brick</span></div>
+        <p style="margin-top:9px;max-width:38ch">A dad, a kid, and a garage full of bricks. We rebuild houses for people who'd rather not lose one.</p>
+      </div>
+      <div>
+        <h4>The shop</h4>
+        <a href="#how">How it works</a>
+        <a href="#video">How to film the video</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#gallery">Builds</a>
+        <a href="#start">Send your house</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:build@builtinbrick.com">build@builtinbrick.com</a>
+        <p style="margin-top:6px;font-size:13px;color:#8d8375">Answered by a person, usually the same day.</p>
+      </div>
+    </div>
+    <div class="dis">
+      Built in Brick designs custom building-brick model kits. Kits are made with new and used authentic building bricks and are compatible with major building-brick brands. Built in Brick is not affiliated with, sponsored, or endorsed by any brick manufacturer. All trademarks belong to their respective owners. &copy; 2026 Built in Brick.
+    </div>
+  </div>
+</footer>
+
+<script>window.HB_INTAKE_ENDPOINT = "https://superagent-e74f068a.base44.app/functions/submitIntake";</script>
+<script>
+(function(){
+  var form = document.getElementById('startform');
+  var msg = document.getElementById('msg');
+  var btn = document.getElementById('sendbtn');
+  var el = function(n){ return form.elements[n]; };
+
+  document.querySelectorAll('[data-plan]').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.getElementById('wants').value = a.getAttribute('data-plan') === 'digital' ? 'Digital plan' : 'Full kit';
+    });
+  });
+
+  function show(kind, text){ msg.className = 'amsg ' + kind; msg.textContent = text; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.className = 'amsg'; msg.textContent = '';
+
+    var name = el("name").value.trim();
+    var email = el("email").value.trim();
+    var address = el("address").value.trim();
+
+    if (!name) return show('err', 'We need a name to put on the build.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return show('err', 'That email won\u2019t reach you. Have another look?');
+    if (!address) return show('err', 'We need the address or a listing link to design the house.');
+
+    var payload = {
+      name: name,
+      email: email,
+      phone: el("phone").value.trim(),
+      occasion: el("occasion").value,
+      place_type: (form.querySelector('input[name="place_type"]:checked') || {}).value || 'House',
+      address: address,
+      assets: el("assets").value.trim(),
+      wants: el("wants").value,
+      deadline: el("deadline").value,
+      notes: el("notes").value.trim(),
+      source: 'site-builtinbrick'
+    };
+
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = 'Sending';
+
+    fetch(window.HB_INTAKE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) throw new Error('status ' + r.status);
+      return r.json();
+    }).then(function(){
+      form.classList.add('done');
+      show('ok', 'Got it, ' + name.split(' ')[0] + '. The address is on the bench. One of us will get back to you within a day and tell you what we still need, usually whether we want a video of the place.');
+      form.reset();
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = original;
+      show('err', 'That didn\u2019t go through. Email build@builtinbrick.com with the address and we\u2019ll pick it up from there.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

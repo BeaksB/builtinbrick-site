@@ -112,6 +112,12 @@
   .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .gal .ph{aspect-ratio:1/1;border:1px dashed #d6c9b2;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--card)}
   .galnote{color:var(--dim);font-size:14px;margin-top:14px}
+  .story{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .story .pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+  .story .slot{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:var(--card)}
+  .story .cap{padding:13px 14px 15px}
+  .story .cap b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--brick);margin-bottom:6px}
+  .story .cap span{font-size:13.5px;color:var(--soft);line-height:1.5}
 
   .formwrap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:34px;box-shadow:0 10px 26px rgba(90,70,40,.06)}
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -202,7 +208,7 @@
 
 <div class="wrap hero" id="top">
   <div>
-    <div class="tag"><span class="dot"></span>Taking builds for December</div>
+    <div class="tag"><span class="dot"></span>Taking builds now</div>
     <h1>We rebuild houses <em>out of bricks.</em></h1>
     <p class="lead">It's just me, one guy with an unreasonable number of bricks and a stubborn idea about houses. Send a short video of yours and I'll turn it into a model you actually get to build. Every piece is new. You see the design before you pay for anything.</p>
     <div class="btns">
@@ -340,7 +346,7 @@
       </div>
     </div>
     <div class="pricenote">
-      <b>How the money works.</b> Send the address, look at the design, then decide. Nothing is charged until you approve it. We keep refining the design until it looks right. Full kits need to be ordered by December 10 to land before Christmas. Digital plans can be ordered right up to December 22.
+      <b>How the money works.</b> Send the address, look at the design, then decide. Nothing is charged until you approve it. We keep refining the design until it looks right. Full kits ship about two to three weeks after you approve the design, because parts have to be sourced and sorted. If you need it by a certain date, say so in the form and I will tell you straight whether I can hit it.
     </div>
   </div>
 </section>
@@ -367,9 +373,18 @@
     <h2>On the bench</h2>
     <p class="dek">We're new at this and we're not going to fake a portfolio. Finished builds go up here as they get done. The first ones are being designed right now, which is also why you're getting a fair price.</p>
     <div class="gal">
-      <div class="ph">Build 001<br>in design</div>
-      <div class="ph">Build 002<br>in design</div>
-      <div class="ph">Build 003<br>in the queue</div>
+      <div class="story">
+        <div class="pair"><div class="slot">Their house</div><div class="slot">In bricks</div></div>
+        <div class="cap"><b>Build 001 &middot; in design</b><span>When it's finished this card shows the actual photo next to the actual model, plus what the house meant to the person who ordered it.</span></div>
+      </div>
+      <div class="story">
+        <div class="pair"><div class="slot">Their house</div><div class="slot">In bricks</div></div>
+        <div class="cap"><b>Build 002 &middot; in design</b><span>Same treatment: side by side, no filters, no renders pretending to be photos.</span></div>
+      </div>
+      <div class="story">
+        <div class="pair"><div class="slot">Their house</div><div class="slot">In bricks</div></div>
+        <div class="cap"><b>Build 003 &middot; in the queue</b><span>Every build gets its own card and its own story. That's the point.</span></div>
+      </div>
     </div>
     <p class="galnote">Want to see what's on the bench before you order? Just ask in the form and we'll send whatever's in progress that week.</p>
   </div>
@@ -466,7 +481,7 @@
     <details><summary>Is this real LEGO?</summary><p>Brand-new building bricks, every one of them, compatible with the major brands including LEGO. Nothing comes out of a used bin and nothing comes out of my own collection. If a color has to be substituted because a specific shade is retired, we tell you before we order. We're not affiliated with or endorsed by any brick maker and we don't pretend to be.</p></details>
     <details><summary>What if I don't like the design?</summary><p>Then you don't pay for a kit. Changes are included and that usually sorts it. We keep going until it looks right. If it still isn't right, say so and we'll stop, no charge and no hard feelings. We'd rather lose the order than build you something you don't want.</p></details>
     <details><summary>How accurate is the model, honestly?</summary><p>Faithful, not a survey. Roofline, proportions, window layout, porch, chimney, and whatever details you point out. There are real piece limits, so a five-window wall might become four. Anything we simplified gets called out in the design we send you, so nothing is a surprise later.</p></details>
-    <details><summary>How long does it take?</summary><p>Design and approval is usually a few days, depending on how many builds are ahead of you. Then sourcing and sorting parts, which is the slow part, call it one to two weeks. Full kits need to be ordered by December 10 for Christmas delivery. Digital plans can go right up to December 22.</p></details>
+    <details><summary>How long does it take?</summary><p>Design and approval is usually a few days, depending on how many builds are ahead of you. Then sourcing and sorting parts, which is the slow part, call it one to two weeks. So a full kit is roughly three weeks from the day you send the house to the day it lands. If you have a hard date, put it in the form and I will tell you honestly whether it is doable before you commit to anything. Digital plans go out by email and have no shipping window at all.</p></details>
     <details><summary>What's the difference between the PDF plan and the kit?</summary><p>The PDF plan is the instructions and the parts list. You order the parts yourself or build from what you already have. It's $139 and it's a good deal if you're the kind of person with sorted bins in the basement. The full kit is $349 with shipping inside the US included, and it's every brick, sorted into bags by build stage, with a printed booklet, so you can just sit down and build.</p></details>
     <details><summary>Can I send a Zillow link instead of photos?</summary><p>Yes, and it's a great place to start. Listing photos usually skip the sides and the back of the house though, so for the final design we'll either want a walk-around video or a fresh set of photos. We'll tell you exactly which angles we're missing.</p></details>
     <details><summary>Do you ship outside the US?</summary><p>Ask first and you'll get an honest number instead of a guess. Shipping internationally is doable, it's just not something we want to promise blindly.</p></details>
@@ -493,8 +508,9 @@
     <h3><span>03</span>Shipping and the cutoff</h3>
     <ul>
       <li>United States first. Ask before ordering from outside the US and you'll get a real number.</li>
-      <li>Full kits must be ordered by <b>December 10</b> to arrive before Christmas. Turnaround is a few days for design, then one to two weeks for sourcing and sorting.</li>
-      <li>Digital plans arrive by email and can be ordered up to <b>December 22</b>.</li>
+      <li>Full kits ship roughly <b>two to three weeks</b> after you approve the design: a few days for design, then one to two weeks for sourcing and sorting.</li>
+      <li>Digital plans arrive by email and have no shipping window at all.</li>
+      <li>Have a hard date? Put it in the form. You get an honest yes or no before you commit, not after.</li>
       <li>Shipping cost is shown before you pay.</li>
     </ul>
     <div class="box"><p>If a deadline is at risk because of something on our end, you hear it from us before the deadline, not after. Then you choose: wait, switch to the digital plan, or cancel for a full refund.</p></div>

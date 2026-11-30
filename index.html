@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Built in Brick | We rebuild houses out of bricks</title>
-<meta name="description" content="Built in Brick rebuilds houses out of brand-new bricks. Send a video of your house and get a custom model you actually build. See the design before you pay a cent.">
-<meta property="og:title" content="Built in Brick | We rebuild houses out of bricks">
-<meta property="og:description" content="Send a video of your house. We design it in bricks and send you the picture before you pay for anything.">
+<title>Built in Brick | I rebuild people's houses out of bricks</title>
+<meta name="description" content="One guy in Minneapolis rebuilding people's houses out of brand-new bricks. Send me your address and I'll send you back a free picture of your house in bricks. No card, no catch.">
+<meta property="og:title" content="Built in Brick | I rebuild people's houses out of bricks">
+<meta property="og:description" content="Send me your address and I'll send you back a free picture of your house in bricks. One guy, one workbench, no charge.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f6f1e7'/><rect x='6' y='13' width='9' height='5' fill='%23b5503a'/><rect x='16' y='13' width='10' height='5' fill='%232c2a26'/><rect x='6' y='19' width='13' height='5' fill='%232c2a26'/><rect x='20' y='19' width='6' height='5' fill='%23b5503a'/></svg>">
 <style>
@@ -178,10 +178,20 @@
     .videoslot{grid-template-columns:1fr}
     footer .cols{grid-template-columns:1fr}
   }
-</style>
-</head>
-<body>
 
+  /* free preview band */
+  .freehead{max-width:760px;margin-bottom:26px}
+  .freebox{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brick);border-radius:10px;padding:32px;box-shadow:0 14px 34px rgba(90,70,40,.08)}
+  .freebox .btn{width:100%;text-align:center;margin-top:6px}
+  .freeproof{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+  .freeproof span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--moss);position:relative;padding-left:16px}
+  .freeproof span::before{content:"\2713";position:absolute;left:0;top:0;font-weight:800}
+  #freeform.done .freedone{display:none}
+  .whynote{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brick);padding:18px 22px;font-size:15px;color:var(--soft);border-radius:0 6px 6px 0;max-width:70ch}
+  .whynote b{color:var(--ink)}
+  @media(max-width:900px){.freebox{padding:22px 18px}.freehead{margin-bottom:20px}}
+</style>
+<body>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">
@@ -197,27 +207,27 @@
       </div>
     </a>
     <nav class="links">
+      <a href="#free">Free preview</a>
       <a href="#how">How it works</a>
-      <a href="#video">The video</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="navcta" href="#start">Send your house</a>
+      <a class="navcta" href="#free">Get the free one</a>
     </nav>
   </div>
 </header>
 
 <div class="wrap hero" id="top">
   <div>
-    <div class="tag"><span class="dot"></span>Taking builds now</div>
-    <h1>We rebuild houses <em>out of bricks.</em></h1>
-    <p class="lead">It's just me, one guy with an unreasonable number of bricks and a stubborn idea about houses. Send a short video of yours and I'll turn it into a model you actually get to build. Every piece is new. You see the design before you pay for anything.</p>
+    <div class="tag"><span class="dot"></span>One guy, one workbench, a lot of bricks</div>
+    <h1>I rebuild people's houses <em>out of bricks.</em></h1>
+    <p class="lead">There's no company behind this page. It's me, a workbench in Minneapolis, and an unreasonable number of sorted bricks. Send me the front of your house and I'll send you back a picture of it in bricks. Free. No card, nothing to cancel, nothing to sign up for. If it makes you smile we can talk about the real thing. If it doesn't, you keep the picture.</p>
     <div class="btns">
-      <a class="btn" href="#start">Send your house</a>
-      <a class="btn ghost" href="#video">How to film it</a>
+      <a class="btn" href="#free">Send me your address, it's free</a>
+      <a class="btn ghost" href="#how">How it works</a>
     </div>
     <div class="proof">
+      <div>Free first look</div>
       <div>800 to 1,200 pieces</div>
-      <div>Design first, payment after</div>
       <div>Built one at a time</div>
     </div>
   </div>
@@ -230,38 +240,78 @@
 
 <div class="strip">
   <div class="wrap">
-    <div><strong>One pair of hands</strong>No factory. No warehouse. No drop shipping.</div>
-    <div><strong>You approve it first</strong>Nothing charged until you say go</div>
+    <div><strong>One pair of hands</strong>No factory, no warehouse, no drop shipping</div>
+    <div><strong>The free one is really free</strong>No card, no catch, no pitch</div>
     <div><strong>Every brick new</strong>Ordered for your house, sorted by build stage</div>
     <div><strong>Nerdy about details</strong>The dormer, the porch, the house number</div>
   </div>
 </div>
 
+<section id="free">
+  <div class="wrap">
+    <div class="freehead">
+      <div class="mono" style="margin-bottom:12px">01 &middot; Free first look</div>
+      <h2>Let me send you your house in bricks. Free.</h2>
+      <p class="dek" style="margin-bottom:0">This is the part I actually enjoy. Give me the address and I'll build the front of your house in bricks and email you the picture. One image, made for your place, no charge and nothing to sign up for. You don't have to want a kit to ask. Plenty of people just want to see it.</p>
+    </div>
+    <div class="freebox">
+      <form id="freeform" novalidate>
+        <div id="fmsg" class="amsg"></div>
+        <div class="freedone">
+          <div class="frow">
+            <div class="field">
+              <label for="fname">Your name <span class="req">*</span></label>
+              <input id="fname" name="fname" type="text" autocomplete="name" placeholder="First name is fine" required>
+            </div>
+            <div class="field">
+              <label for="femail">Where should I send it? <span class="req">*</span></label>
+              <input id="femail" name="femail" type="email" autocomplete="email" placeholder="you@email.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="faddress">Your address <span class="req">*</span></label>
+            <input id="faddress" name="faddress" type="text" placeholder="123 Main St, Minneapolis MN" required>
+            <div class="hint">Street, city and state is plenty. If the place isn't a house, say what it is and I'll tell you if I can do it.</div>
+          </div>
+          <button class="btn submit" type="submit" id="fbtn">Send me my free brick picture</button>
+          <div class="freeproof">
+            <span>Free, genuinely</span>
+            <span>No card asked for</span>
+            <span>One email, from me</span>
+            <span>No mailing list</span>
+          </div>
+          <p class="fine">I make these myself, one at a time, so give me a couple of days. If you'd rather send photos or a walk-around video of the place, mention it and I'll tell you exactly what to shoot. No charge until you approve a design, and the free picture doesn't commit you to anything.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">01 &middot; How it works</div>
+    <div class="mono" style="margin-bottom:12px">02 &middot; How it works</div>
     <h2>Here's the whole thing</h2>
-    <p class="dek">It's genuinely simple, and the part that matters most is that you get to look before you spend.</p>
+    <p class="dek">Nothing hidden. The design always comes before any money, and the first picture is on me.</p>
     <div class="steps">
       <div class="step">
         <span class="n">Step one</span>
-        <h3>Send us the place</h3>
-        <p>A street address, a listing link, or a handful of photos will get us started. If you can manage a slow walk-around video, even better, that's what makes the model accurate. I'll tell you exactly what to film below, it takes about a minute.</p>
+        <h3>You send me the place</h3>
+        <p>An address, a listing link, or a few photos is enough for the free picture. If you can manage a slow walk-around video, even better, because that's what makes a real model accurate. I'll tell you exactly what to film, and it takes about a minute.</p>
       </div>
       <div class="step">
         <span class="n">Step two</span>
-        <h3>We build it in software</h3>
-        <p>Your house gets rebuilt brick by brick on a 32 by 32 base. Roofline, window spacing, the porch, the chimney, that one crooked dormer. Then we check the whole thing so nothing floats and nothing collides, because a model that falls apart mid-build is a bad evening for everybody.</p>
+        <h3>I put it together in bricks</h3>
+        <p>Your house rebuilt brick by brick on a 32 by 32 base. Roofline, window spacing, the porch, the chimney, that one crooked dormer. Then I check the whole thing so nothing floats and nothing collides, because a model that falls apart mid-build is a bad evening for everybody.</p>
       </div>
       <div class="step">
         <span class="n">Step three</span>
-        <h3>You look at it</h3>
-        <p>We send you a picture of the finished design. Tell us what's off and we fix it. Nothing is charged until you're happy with it. If it's not right at all, you walk and you owe nothing.</p>
+        <h3>You look at it first</h3>
+        <p>You get a picture of the finished design. Tell me what's off and I fix it. Nothing is charged until you're happy with it. If it's not right at all, you walk and you owe me nothing.</p>
       </div>
       <div class="step">
         <span class="n">Step four</span>
-        <h3>Then you build it</h3>
-        <p>Full kit shows up sorted and bagged by stage with a printed booklet, or the digital plan lands in your inbox as a PDF with the parts list. Either way, you get an evening at the table with something to show for it.</p>
+        <h3>Then it's yours to build</h3>
+        <p>The full kit shows up sorted and bagged by stage with a printed booklet, or the digital plan lands in your inbox as a PDF with the parts list. Either way you get an evening at the table with something to show for it.</p>
       </div>
     </div>
   </div>
@@ -269,21 +319,21 @@
 
 <section id="video">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">02 &middot; The video</div>
-    <h2>If you can, send a video</h2>
-    <p class="dek">This is the single most useful thing you can give us, and it costs you about a minute of walking around your own house.</p>
+    <div class="mono" style="margin-bottom:12px">03 &middot; If you want the best result</div>
+    <h2>A one minute lap around your house</h2>
+    <p class="dek">This is the single most useful thing you can hand me, and it costs you about a minute of walking around your own home.</p>
     <div class="videoslot">
       <div class="cam">&#9654;</div>
       <div>
         <h3>One slow lap. That's it.</h3>
-        <p>Stand across the street or back far enough that the whole house fits in frame, roof included. Phone held sideways if you can. Walk the whole way around slowly, and pause for a few seconds on each side so we can actually see it.</p>
+        <p>Stand across the street or back far enough that the whole house fits in frame, roof included. Phone held sideways if you can. Walk the whole way around slowly, and pause for a few seconds on each side so I can actually see it.</p>
         <div class="vidlist">
           <div><b>Front, straight on.</b> Whole house, roof to foundation.</div>
           <div><b>Both sides.</b> Slow pan, no rushing.</div>
           <div><b>The back.</b> This is the side everyone forgets.</div>
           <div><b>Details.</b> Door, porch, chimney, house number.</div>
         </div>
-        <p style="margin-top:16px">Don't zoom, don't add music, don't worry about looking professional. Daylight helps. A boring, steady video is perfect. Drop it in Google Drive or iCloud and paste the link in the form below. All you've got is a Zillow link? Send it and we'll work with it.</p>
+        <p style="margin-top:16px">Don't zoom, don't add music, don't worry about looking professional. Daylight helps. A boring, steady video is perfect. Drop it in Google Drive or iCloud and paste the link in the form. All you've got is a listing link? Send it and I'll work with it.</p>
       </div>
     </div>
   </div>
@@ -292,10 +342,10 @@
 <section id="spec">
   <div class="wrap product">
     <div>
-      <div class="mono" style="margin-bottom:12px">03 &middot; The model</div>
+      <div class="mono" style="margin-bottom:12px">04 &middot; The model</div>
       <h2>What you actually get</h2>
-      <p class="dek">One product, done properly. We're not going to sell you a knife block or a phone stand. Every order gets the same real design work on the same base size, checked so it actually builds.</p>
-      <p class="dek" style="margin-bottom:0">Houses, cabins and other buildings are our bread and butter. Pets and one-off landmarks we quote separately, because that's a different puzzle and we'd rather be honest about it than guess.</p>
+      <p class="dek">One thing, done properly. I'm not going to sell you a knife block or a phone stand. Every order gets the same real design work on the same base size, checked so it actually builds.</p>
+      <p class="dek" style="margin-bottom:0">Houses, cabins and other buildings are what I do. Pets and one-off landmarks I quote separately, because that's a different puzzle and I'd rather be honest about it than guess.</p>
     </div>
     <div class="specs">
       <div><span>Base</span><span>32 x 32 studs</span></div>
@@ -306,16 +356,16 @@
       <div><span>Full kit includes</span><span>Sorted parts + printed booklet</span></div>
       <div><span>Digital plan includes</span><span>PDF instructions + parts list</span></div>
       <div><span>Bricks</span><span>Brand new, every piece</span></div>
-      <div><span>Designed by</span><span>A human, with a computer helping</span></div>
+      <div><span>Designed by</span><span>A person, with a computer helping</span></div>
     </div>
   </div>
 </section>
 
 <section id="pricing">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">04 &middot; Pricing</div>
+    <div class="mono" style="margin-bottom:12px">05 &middot; Pricing</div>
     <h2>Two ways to take it home</h2>
-    <p class="dek">Same design work either way. The only question is whether we hunt down the parts or you do.</p>
+    <p class="dek">Same design work either way. The only question is whether I hunt down the parts or you do.</p>
     <div class="prices">
       <div class="price">
         <h3>Digital plan</h3>
@@ -346,36 +396,39 @@
       </div>
     </div>
     <div class="pricenote">
-      <b>How the money works.</b> Send the address, look at the design, then decide. Nothing is charged until you approve it. We keep refining the design until it looks right. Full kits ship about two to three weeks after you approve the design, because parts have to be sourced and sorted. If you need it by a certain date, say so in the form and I will tell you straight whether I can hit it.
+      <b>How the money works.</b> Send the address, look at the design, then decide. Nothing is charged until you approve it. I keep refining the design until it looks right. Full kits ship about two to three weeks after you approve the design, because parts have to be sourced and sorted. If you need it by a certain date, say so in the form and I'll tell you straight whether I can hit it.
     </div>
   </div>
 </section>
 
 <section id="why">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">05 &middot; What people send us</div>
+    <div class="mono" style="margin-bottom:12px">06 &middot; Why I do this</div>
     <h2>The houses people pick</h2>
     <p class="dek">Almost always it's a house that's about to belong to somebody else. Sometimes it's a cabin, a church, or the shop a family ran for thirty years. Same idea every time: it existed, and you'd like it back on a shelf.</p>
     <div class="moments">
       <div class="moment"><h3>The house that sold</h3><p>Parents moved out, keys changed hands. Now it's a thing you can actually hold.</p></div>
-      <div class="moment"><h3>Closing gift</h3><p>New keys, new build. Beats another bottle of wine, and we say that as people who like wine.</p></div>
+      <div class="moment"><h3>Closing gift</h3><p>New keys, new build. Beats another bottle of wine, and I say that as a person who likes wine.</p></div>
       <div class="moment"><h3>The first house</h3><p>Bad kitchen, good memories. Anniversary, new home, or both at once.</p></div>
       <div class="moment"><h3>In memory</h3><p>The house somebody grew up in, or the one they shared for forty years. Something quiet to keep.</p></div>
       <div class="moment"><h3>Retirement</h3><p>Thirty years at one address, then a smaller place. The old one doesn't have to disappear.</p></div>
       <div class="moment"><h3>The cabin</h3><p>The lake place. The camp. The building that never shows up on a listing but everyone in the family knows.</p></div>
+    </div>
+    <div class="whynote">
+      <b>Why I bother.</b> Because a house is the one thing every family has a story about, and the story usually ends with it getting sold to strangers or the family moving somewhere smaller. I can't stop that. I can put it on a shelf. That's the whole business, honestly. The kits are how I keep doing it.
     </div>
   </div>
 </section>
 
 <section id="gallery">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">06 &middot; Builds</div>
+    <div class="mono" style="margin-bottom:12px">07 &middot; Builds</div>
     <h2>On the bench</h2>
-    <p class="dek">We're new at this and we're not going to fake a portfolio. Finished builds go up here as they get done. The first ones are being designed right now, which is also why you're getting a fair price.</p>
+    <p class="dek">I'm new at this and I'm not going to fake a portfolio. Finished builds go up here as they're approved, with the house they came from next to the model, no filters and no renders pretending to be photos.</p>
     <div class="gal">
       <div class="story">
         <div class="pair"><div class="slot">Their house</div><div class="slot">In bricks</div></div>
-        <div class="cap"><b>Build 001 &middot; in design</b><span>When it's finished this card shows the actual photo next to the actual model, plus what the house meant to the person who ordered it.</span></div>
+        <div class="cap"><b>Build 001 &middot; in design now</b><span>The first one. When it's approved you'll see both halves side by side right here.</span></div>
       </div>
       <div class="story">
         <div class="pair"><div class="slot">Their house</div><div class="slot">In bricks</div></div>
@@ -386,15 +439,15 @@
         <div class="cap"><b>Build 003 &middot; in the queue</b><span>Every build gets its own card and its own story. That's the point.</span></div>
       </div>
     </div>
-    <p class="galnote">Want to see what's on the bench before you order? Just ask in the form and we'll send whatever's in progress that week.</p>
+    <p class="galnote">Want to see what's on the bench before you ask for anything? Say so in the form and I'll send whatever's in progress that week.</p>
   </div>
 </section>
 
 <section id="start">
   <div class="wrap narrow">
-    <div class="mono" style="margin-bottom:12px">07 &middot; Start here</div>
-    <h2>Send us your house</h2>
-    <p class="dek">Takes about three minutes. We'll come back to you within a day, usually faster, and tell you what we still need.</p>
+    <div class="mono" style="margin-bottom:12px">08 &middot; The real thing</div>
+    <h2>Ask for the full build</h2>
+    <p class="dek">This is the order form, so it asks more than the free one. If you only want the free picture, the short form near the top is all you need.</p>
     <div class="formwrap">
       <div id="msg" class="amsg"></div>
       <form id="startform" novalidate>
@@ -446,7 +499,7 @@
           <div class="field">
             <label for="assets">Video or photo link <span class="opt">the most useful thing you can send</span></label>
             <input id="assets" name="assets" type="text" placeholder="Google Drive, iCloud, YouTube, Dropbox, whatever's easiest">
-            <div class="hint">Make it public so we can open it. No link yet? Send the form anyway and we'll tell you exactly what to shoot.</div>
+            <div class="hint">Make it public so I can open it. No link yet? Send the form anyway and I'll tell you exactly what to shoot.</div>
           </div>
           <div class="frow">
             <div class="field">
@@ -463,11 +516,11 @@
             </div>
           </div>
           <div class="field">
-            <label for="notes">Details we shouldn't miss</label>
-            <textarea id="notes" name="notes" placeholder="House numbers, the tree out front, the porch swing, the colour of the door, the thing everyone in the family would notice. This is our favourite part, so don't hold back."></textarea>
+            <label for="notes">Details I shouldn't miss</label>
+            <textarea id="notes" name="notes" placeholder="House numbers, the tree out front, the porch swing, the colour of the door, the thing everyone in the family would notice. This is my favourite part, so don't hold back."></textarea>
           </div>
           <button class="btn submit hide-on-done" type="submit" id="sendbtn">Send it</button>
-          <p class="fine hide-on-done">Your details go to the two of us and nowhere else. No charge until you approve a design.</p>
+          <p class="fine hide-on-done">Your details go to me and nowhere else. No charge until you approve a design.</p>
         </div>
       </form>
     </div>
@@ -476,32 +529,33 @@
 
 <section id="faq">
   <div class="wrap narrow">
-    <div class="mono" style="margin-bottom:12px">08 &middot; Questions</div>
+    <div class="mono" style="margin-bottom:12px">09 &middot; Questions</div>
     <h2>Things people ask</h2>
-    <details><summary>Is this real LEGO?</summary><p>Brand-new building bricks, every one of them, compatible with the major brands including LEGO. Nothing comes out of a used bin and nothing comes out of my own collection. If a color has to be substituted because a specific shade is retired, we tell you before we order. We're not affiliated with or endorsed by any brick maker and we don't pretend to be.</p></details>
-    <details><summary>What if I don't like the design?</summary><p>Then you don't pay for a kit. Changes are included and that usually sorts it. We keep going until it looks right. If it still isn't right, say so and we'll stop, no charge and no hard feelings. We'd rather lose the order than build you something you don't want.</p></details>
-    <details><summary>How accurate is the model, honestly?</summary><p>Faithful, not a survey. Roofline, proportions, window layout, porch, chimney, and whatever details you point out. There are real piece limits, so a five-window wall might become four. Anything we simplified gets called out in the design we send you, so nothing is a surprise later.</p></details>
-    <details><summary>How long does it take?</summary><p>Design and approval is usually a few days, depending on how many builds are ahead of you. Then sourcing and sorting parts, which is the slow part, call it one to two weeks. So a full kit is roughly three weeks from the day you send the house to the day it lands. If you have a hard date, put it in the form and I will tell you honestly whether it is doable before you commit to anything. Digital plans go out by email and have no shipping window at all.</p></details>
+    <details><summary>Is the free picture actually free?</summary><p>Yes. No card, no trial, no subscription, and no obligation to buy anything after. Give me the address and you get a picture of your house in bricks by email. If you never order a kit, that's completely fine. I'd rather you had something nice to look at.</p></details>
+    <details><summary>Is this real LEGO?</summary><p>Brand-new building bricks, every one of them, compatible with the major brands including LEGO. Nothing comes out of a used bin and nothing comes out of my own collection. If a colour has to be substituted because a specific shade is retired, I tell you before I order. I'm not affiliated with or endorsed by any brick maker and I don't pretend to be.</p></details>
+    <details><summary>What if I don't like the design?</summary><p>Then you don't pay for a kit. Changes are included and that usually sorts it. I keep going until it looks right. If it still isn't right, say so and I'll stop, no charge and no hard feelings. I'd rather lose the order than build you something you don't want.</p></details>
+    <details><summary>How accurate is the model, honestly?</summary><p>Faithful, not a survey. Roofline, proportions, window layout, porch, chimney, and whatever details you point out. There are real piece limits, so a five-window wall might become four. Anything I simplified gets called out in the design I send you, so nothing is a surprise later.</p></details>
+    <details><summary>How long does it take?</summary><p>The free picture takes a couple of days, since I make them myself. For a full build, design and approval is usually a few days, depending on how many are ahead of you. Then sourcing and sorting parts, which is the slow part, call it one to two weeks. So a full kit is roughly three weeks from the day you send the house to the day it lands. If you have a hard date, put it in the form and I'll tell you honestly whether it's doable before you commit to anything. Digital plans go out by email and have no shipping window at all.</p></details>
     <details><summary>What's the difference between the PDF plan and the kit?</summary><p>The PDF plan is the instructions and the parts list. You order the parts yourself or build from what you already have. It's $139 and it's a good deal if you're the kind of person with sorted bins in the basement. The full kit is $349 with shipping inside the US included, and it's every brick, sorted into bags by build stage, with a printed booklet, so you can just sit down and build.</p></details>
-    <details><summary>Can I send a Zillow link instead of photos?</summary><p>Yes, and it's a great place to start. Listing photos usually skip the sides and the back of the house though, so for the final design we'll either want a walk-around video or a fresh set of photos. We'll tell you exactly which angles we're missing.</p></details>
-    <details><summary>Do you ship outside the US?</summary><p>Ask first and you'll get an honest number instead of a guess. Shipping internationally is doable, it's just not something we want to promise blindly.</p></details>
-    <details><summary>Who actually makes this?</summary><p>Just me, right now. I design the house, order the parts, sort the bags and answer the emails. Every kit is checked by hand before it goes in the box, and if a piece is missing you're emailing a person, not a ticket queue. It may be two of us by the time you read this. Nothing here is manufactured or drop shipped.</p></details>
+    <details><summary>Can I send a Zillow link instead of photos?</summary><p>Yes, and it's a great place to start. Listing photos usually skip the sides and the back of the house though, so for the final design I'll either want a walk-around video or a fresh set of photos. I'll tell you exactly which angles are missing.</p></details>
+    <details><summary>Do you ship outside the US?</summary><p>Ask first and you'll get an honest number instead of a guess. Shipping internationally is doable, it's just not something I want to promise blindly.</p></details>
+    <details><summary>Who actually makes this?</summary><p>Just me, right now. I design the house, order the parts, sort the bags and answer the emails. Every kit is checked by hand before it goes in the box, and if a piece is missing you're emailing a person, not a ticket queue. Nothing here is manufactured or drop shipped.</p></details>
   </div>
 </section>
 
 <section id="policies">
   <div class="wrap pol">
-    <div class="mono" style="margin-bottom:12px">09 &middot; The fine print</div>
+    <div class="mono" style="margin-bottom:12px">10 &middot; The fine print</div>
     <h2>Policies, in plain English</h2>
-    <p class="dek">No charge until you approve a design. Here's exactly how ordering, shipping, changes and refunds work. Last updated November 3, 2026.</p>
+    <p class="dek">No charge until you approve a design, and the free picture never costs anything. Here's exactly how ordering, shipping, changes and refunds work. Last updated November 30, 2026.</p>
 
     <h3><span>01</span>Design approval comes first</h3>
-    <p>Every build starts with a design, and we send it to you as a picture. <b>You pay for the build only after you approve that design.</b> A reply saying "approved" is enough. That's what starts production.</p>
+    <p>Every build starts with a design, and I send it to you as a picture. <b>You pay for the build only after you approve that design.</b> A reply saying "approved" is enough. That's what starts production.</p>
 
     <h3><span>02</span>Changes</h3>
     <ul>
-      <li>Changes are included until the design looks right. They cover colour, detail, and anything we got wrong.</li>
-      <li>Changes cover colour, detail, and anything we got wrong. They don't cover swapping to a different house after approval.</li>
+      <li>Changes are included until the design looks right. They cover colour, detail, and anything I got wrong.</li>
+      <li>Changes don't cover swapping to a different house after approval.</li>
       <li>If the design isn't right and you'd rather stop, just say so. No charge.</li>
     </ul>
 
@@ -513,32 +567,32 @@
       <li>Have a hard date? Put it in the form. You get an honest yes or no before you commit, not after.</li>
       <li>Shipping cost is shown before you pay.</li>
     </ul>
-    <div class="box"><p>If a deadline is at risk because of something on our end, you hear it from us before the deadline, not after. Then you choose: wait, switch to the digital plan, or cancel for a full refund.</p></div>
+    <div class="box"><p>If a deadline is at risk because of something on my end, you hear it from me before the deadline, not after. Then you choose: wait, switch to the digital plan, or cancel for a full refund.</p></div>
 
     <h3><span>04</span>Missing or damaged parts</h3>
-    <p>Every kit gets packed by hand and checked against the parts list. If something's missing or shows up cracked, tell us within 30 days with a photo and we'll ship the replacement at our cost. Please don't mail us a single brick, that's just postage for everybody.</p>
+    <p>Every kit gets packed by hand and checked against the parts list. If something's missing or shows up cracked, tell me within 30 days with a photo and I'll ship the replacement at my cost. Please don't mail back a single brick, that's just postage for everybody.</p>
 
     <h3><span>05</span>Cancellations and refunds</h3>
     <ul>
       <li><b>Before you approve the design:</b> cancel anytime, no charge.</li>
-      <li><b>After approval, before shipping:</b> full refund minus any parts already ordered for your build. We'll give you the exact number before you decide.</li>
+      <li><b>After approval, before shipping:</b> full refund minus any parts already ordered for your build. I'll give you the exact number before you decide.</li>
       <li><b>After a full kit ships:</b> it's custom made for your house, so it isn't returnable for a change of mind. Damage or defects are always covered.</li>
-      <li><b>Digital plans:</b> the PDF arrives instantly, so it isn't refundable once delivered. If a file is broken or won't open, we'll send a fixed copy straight away.</li>
+      <li><b>Digital plans:</b> the PDF arrives instantly, so it isn't refundable once delivered. If a file is broken or won't open, I'll send a fixed copy straight away.</li>
     </ul>
 
     <h3><span>06</span>What the kit actually is</h3>
-    <p>Brand-new building bricks, sorted by build stage, with a printed instruction booklet, on a 32x32 base, about 800 to 1,200 pieces. Bricks are compatible with the major building-brick brands. <b>Built in Brick is not affiliated with, sponsored, or endorsed by any brick manufacturer.</b> Designs are faithful to your photos rather than survey accurate, and anything we simplified is flagged in the design you approve.</p>
+    <p>Brand-new building bricks, sorted by build stage, with a printed instruction booklet, on a 32x32 base, about 800 to 1,200 pieces. Bricks are compatible with the major building-brick brands. <b>Built in Brick is not affiliated with, sponsored, or endorsed by any brick manufacturer.</b> Designs are faithful to your photos rather than survey accurate, and anything I simplified is flagged in the design you approve.</p>
 
-    <h3><span>07</span>Your photos and your address</h3>
+    <h3><span>07</span>Your photos, your address, your email</h3>
     <ul>
-      <li>Photos and video are used to design your model and nothing else. You confirm you have the right to share them.</li>
-      <li>We never publish your build, your address, or your photos without asking and getting a yes.</li>
-      <li>We don't sell your information and we don't add you to a mailing list you didn't ask for.</li>
-      <li>Ask us to delete your photos, address and order record and we'll do it within 30 days. We keep only what accounting and tax records require.</li>
+      <li>Photos, video and your address are used to make your model and nothing else. You confirm you have the right to share them.</li>
+      <li>I never publish your build, your address, or your photos without asking and getting a yes.</li>
+      <li>I don't sell your information and I don't add you to a mailing list you didn't ask for. The free picture gets one email from me, not a campaign.</li>
+      <li>Ask me to delete your photos, address and record and I'll do it within 30 days. I keep only what accounting and tax records require.</li>
     </ul>
 
-    <h3><span>08</span>Reaching us</h3>
-    <p>Email <a href="mailto:build@builtinbrick.com" style="color:var(--brick);font-weight:600">build@builtinbrick.com</a>. One of us reads it, usually the same day. If something's wrong with an order, that address is the fastest way to fix it.</p>
+    <h3><span>08</span>Reaching me</h3>
+    <p>Email <a href="mailto:build@builtinbrick.com" style="color:var(--brick);font-weight:600">build@builtinbrick.com</a>. I read it myself, usually the same day. If something's wrong with an order, that address is the fastest way to fix it.</p>
   </div>
 </section>
 
@@ -547,15 +601,15 @@
     <div class="cols">
       <div>
         <div style="font-weight:800;font-size:18px;color:var(--ink)">Built in <span style="color:var(--brick)">Brick</span></div>
-        <p style="margin-top:9px;max-width:38ch">One guy, an unreasonable number of bricks, and a stubborn idea about houses. We rebuild them for people who'd rather not lose one.</p>
+        <p style="margin-top:9px;max-width:38ch">One guy, an unreasonable number of bricks, and a stubborn idea about houses. I rebuild them for people who'd rather not lose one. The first picture is free.</p>
       </div>
       <div>
         <h4>The shop</h4>
+        <a href="#free">Free brick preview</a>
         <a href="#how">How it works</a>
         <a href="#video">How to film the video</a>
         <a href="#pricing">Pricing</a>
-        <a href="#gallery">Builds</a>
-        <a href="#start">Send your house</a>
+        <a href="#start">Ask for the full build</a>
       </div>
       <div>
         <h4>Contact</h4>
@@ -570,7 +624,7 @@
 </footer>
 
 <script>
-window.BIB_PIXEL_ID = "1117990554300259"; /* paste Meta dataset ID here, e.g. "1234567890123456" */
+window.BIB_PIXEL_ID = "1117990554300259";
 (function(){
   var id = window.BIB_PIXEL_ID;
   if(!id) return;
@@ -586,9 +640,72 @@ window.BIB_PIXEL_ID = "1117990554300259"; /* paste Meta dataset ID here, e.g. "1
 <script>window.HB_INTAKE_ENDPOINT = "https://superagent-e74f068a.base44.app/functions/submitIntake";</script>
 <script>
 (function(){
+  var ENDPOINT = window.HB_INTAKE_ENDPOINT;
+  var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+
+  /* ---------- free preview form ---------- */
+  var ff = document.getElementById('freeform');
+  var fmsg = document.getElementById('fmsg');
+  var fbtn = document.getElementById('fbtn');
+
+  function fshow(kind, text){ fmsg.className = 'amsg ' + kind; fmsg.textContent = text; }
+
+  function post(payload){
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) throw new Error('status ' + r.status);
+      return r.json();
+    });
+  }
+
+  if (ff) ff.addEventListener('submit', function(e){
+    e.preventDefault();
+    fmsg.className = 'amsg'; fmsg.textContent = '';
+
+    var name = ff.elements['fname'].value.trim();
+    var email = ff.elements['femail'].value.trim();
+    var address = ff.elements['faddress'].value.trim();
+
+    if (!name) return fshow('err', 'Give me a name to put on it.');
+    if (!EMAIL_RE.test(email)) return fshow('err', 'That email won\u2019t reach you. Have another look?');
+    if (address.length < 6) return fshow('err', 'I need the address to find the house. Street, city and state is plenty.');
+
+    fbtn.disabled = true;
+    var original = fbtn.textContent;
+    fbtn.textContent = 'Sending';
+
+    post({
+      name: name,
+      email: email,
+      phone: '',
+      occasion: '',
+      place_type: 'House',
+      address: address,
+      assets: '',
+      wants: 'Free preview',
+      deadline: '',
+      notes: 'Requested the free brick preview from the site.',
+      source: 'site-free-preview'
+    }).then(function(){
+      if (window.fbq) { window.fbq('track','Lead',{content_name:'Free brick preview'}); }
+      ff.classList.add('done');
+      fshow('ok', 'Got it, ' + name.split(' ')[0] + '. I\u2019ll build the front of ' + address.split(',')[0] + ' in bricks and email it to you. Give me a couple of days, I do these myself. Nothing to pay and nothing to sign up for.');
+      ff.reset();
+    }).catch(function(){
+      fbtn.disabled = false;
+      fbtn.textContent = original;
+      fshow('err', 'That didn\u2019t go through. Email build@builtinbrick.com with the address and I\u2019ll pick it up from there.');
+    });
+  });
+
+  /* ---------- full order form ---------- */
   var form = document.getElementById('startform');
   var msg = document.getElementById('msg');
   var btn = document.getElementById('sendbtn');
+  if (!form) return;
   var el = function(n){ return form.elements[n]; };
 
   document.querySelectorAll('[data-plan]').forEach(function(a){
@@ -607,11 +724,15 @@ window.BIB_PIXEL_ID = "1117990554300259"; /* paste Meta dataset ID here, e.g. "1
     var email = el("email").value.trim();
     var address = el("address").value.trim();
 
-    if (!name) return show('err', 'We need a name to put on the build.');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return show('err', 'That email won\u2019t reach you. Have another look?');
-    if (!address) return show('err', 'We need the address or a listing link to design the house.');
+    if (!name) return show('err', 'I need a name to put on the build.');
+    if (!EMAIL_RE.test(email)) return show('err', 'That email won\u2019t reach you. Have another look?');
+    if (!address) return show('err', 'I need the address or a listing link to design the house.');
 
-    var payload = {
+    btn.disabled = true;
+    var original = btn.textContent;
+    btn.textContent = 'Sending';
+
+    post({
       name: name,
       email: email,
       phone: el("phone").value.trim(),
@@ -623,31 +744,17 @@ window.BIB_PIXEL_ID = "1117990554300259"; /* paste Meta dataset ID here, e.g. "1
       deadline: el("deadline").value,
       notes: el("notes").value.trim(),
       source: 'site-builtinbrick'
-    };
-
-    btn.disabled = true;
-    var original = btn.textContent;
-    btn.textContent = 'Sending';
-
-    fetch(window.HB_INTAKE_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function(r){
-      if (!r.ok) throw new Error('status ' + r.status);
-      return r.json();
     }).then(function(){
-      if(window.fbq){ window.fbq('track','Lead',{content_name:'Built in Brick intake'}); }
+      if (window.fbq) { window.fbq('track','Lead',{content_name:'Built in Brick intake'}); }
       form.classList.add('done');
-      show('ok', 'Got it, ' + name.split(' ')[0] + '. The address is on the bench. One of us will get back to you within a day and tell you what we still need, usually whether we want a video of the place.');
+      show('ok', 'Got it, ' + name.split(' ')[0] + '. It\u2019s on the bench. I\u2019ll get back to you within a day and tell you what I still need, usually whether I want a video of the place.');
       form.reset();
     }).catch(function(){
       btn.disabled = false;
       btn.textContent = original;
-      show('err', 'That didn\u2019t go through. Email build@builtinbrick.com with the address and we\u2019ll pick it up from there.');
+      show('err', 'That didn\u2019t go through. Email build@builtinbrick.com with the address and I\u2019ll pick it up from there.');
     });
   });
 })();
 </script>
 </body>
-</html>

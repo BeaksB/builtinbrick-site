@@ -189,6 +189,7 @@
   #freeform.done .freedone{display:none}
   .whynote{margin-top:22px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brick);padding:18px 22px;font-size:15px;color:var(--soft);border-radius:0 6px 6px 0;max-width:70ch}
   .whynote b{color:var(--ink)}
+  .hp{position:absolute;left:-9999px;top:0;height:0;overflow:hidden}
   @media(max-width:900px){.freebox{padding:22px 18px}.freehead{margin-bottom:20px}}
 </style>
 <body>
@@ -256,6 +257,7 @@
     </div>
     <div class="freebox">
       <form id="freeform" novalidate>
+        <div class="hp" aria-hidden="true"><label for="fwebsite">Website</label><input id="fwebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div id="fmsg" class="amsg"></div>
         <div class="freedone">
           <div class="frow">
@@ -451,6 +453,7 @@
     <div class="formwrap">
       <div id="msg" class="amsg"></div>
       <form id="startform" novalidate>
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="hide-on-done">
           <div class="frow">
             <div class="field">
@@ -642,6 +645,12 @@ window.BIB_PIXEL_ID = "1117990554300259";
 (function(){
   var ENDPOINT = window.HB_INTAKE_ENDPOINT;
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  var LOADED = Date.now();
+  function looksLikeBot(form){
+    if (form.elements['website'] && form.elements['website'].value) return true;
+    if (Date.now() - LOADED < 2500) return true;
+    return false;
+  }
 
   /* ---------- free preview form ---------- */
   var ff = document.getElementById('freeform');
@@ -672,6 +681,12 @@ window.BIB_PIXEL_ID = "1117990554300259";
     if (!name) return fshow('err', 'Give me a name to put on it.');
     if (!EMAIL_RE.test(email)) return fshow('err', 'That email won\u2019t reach you. Have another look?');
     if (address.length < 6) return fshow('err', 'I need the address to find the house. Street, city and state is plenty.');
+
+    if (looksLikeBot(ff)) {
+      fshow('ok', 'Got it, ' + name.split(' ')[0] + '. I\u2019ll build the front of your place in bricks and email it to you. Give me a couple of days.');
+      ff.reset();
+      return;
+    }
 
     fbtn.disabled = true;
     var original = fbtn.textContent;
@@ -727,6 +742,12 @@ window.BIB_PIXEL_ID = "1117990554300259";
     if (!name) return show('err', 'I need a name to put on the build.');
     if (!EMAIL_RE.test(email)) return show('err', 'That email won\u2019t reach you. Have another look?');
     if (!address) return show('err', 'I need the address or a listing link to design the house.');
+
+    if (looksLikeBot(form)) {
+      show('ok', 'Got it, ' + name.split(' ')[0] + '. It\u2019s on the bench.');
+      form.reset();
+      return;
+    }
 
     btn.disabled = true;
     var original = btn.textContent;

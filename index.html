@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Built in Brick | I rebuild people's houses out of bricks</title>
-<meta name="description" content="One guy in Minneapolis rebuilding people's houses out of brand-new bricks. Send me your address and I'll send you back a free picture of your house in bricks. No card, no catch.">
+<meta name="description" content="One guy, a workbench in Minneapolis and a wall of sorted bricks. Send me your address and I'll send back a free picture of your house in bricks. No card, no account, no catch.">
 <meta property="og:title" content="Built in Brick | I rebuild people's houses out of bricks">
-<meta property="og:description" content="Send me your address and I'll send you back a free picture of your house in bricks. One guy, one workbench, no charge.">
+<meta property="og:description" content="Send me your address and I'll send back a free picture of your house in bricks. One guy, one workbench, no charge, whole studs only.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f6f1e7'/><rect x='6' y='13' width='9' height='5' fill='%23b5503a'/><rect x='16' y='13' width='10' height='5' fill='%232c2a26'/><rect x='6' y='19' width='13' height='5' fill='%232c2a26'/><rect x='20' y='19' width='6' height='5' fill='%23b5503a'/></svg>">
 <style>
@@ -192,6 +192,7 @@
   .hp{position:absolute;left:-9999px;top:0;height:0;overflow:hidden}
   @media(max-width:900px){.freebox{padding:22px 18px}.freehead{margin-bottom:20px}}
 </style>
+</head>
 <body>
 <header>
   <div class="wrap nav">
@@ -208,9 +209,10 @@
       </div>
     </a>
     <nav class="links">
+      <a href="#about">About me</a>
       <a href="#free">Free preview</a>
       <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#pricing">What it costs</a>
       <a href="#faq">FAQ</a>
       <a class="navcta" href="#free">Get the free one</a>
     </nav>
@@ -219,16 +221,17 @@
 
 <div class="wrap hero" id="top">
   <div>
-    <div class="tag"><span class="dot"></span>One guy, one workbench, a lot of bricks</div>
+    <div class="tag"><span class="dot"></span>One guy, one workbench, a spreadsheet of part numbers</div>
     <h1>I rebuild people's houses <em>out of bricks.</em></h1>
-    <p class="lead">There's no company behind this page. It's me, a workbench in Minneapolis, and an unreasonable number of sorted bricks. Send me the front of your house and I'll send you back a picture of it in bricks. Free. No card, nothing to cancel, nothing to sign up for. If it makes you smile we can talk about the real thing. If it doesn't, you keep the picture.</p>
+    <p class="lead">There is no company behind this page. There's a workbench in Minneapolis, a wall of sorted bins, and me, and that's the entire operation. Send me the front of your house and I'll build it in bricks and email you the picture. Free. No card, no account, no list, nothing to cancel. If it makes you grin we can talk about the real thing. If it doesn't, keep the picture and I'll go back to sorting.</p>
     <div class="btns">
       <a class="btn" href="#free">Send me your address, it's free</a>
-      <a class="btn ghost" href="#how">How it works</a>
+      <a class="btn ghost" href="#about">Who is this guy</a>
     </div>
     <div class="proof">
       <div>Free first look</div>
       <div>800 to 1,200 pieces</div>
+      <div>Whole studs only</div>
       <div>Built one at a time</div>
     </div>
   </div>
@@ -241,9 +244,9 @@
 <div class="strip">
   <div class="wrap">
     <div><strong>One pair of hands</strong>No factory, no warehouse, no drop shipping</div>
-    <div><strong>The free one is really free</strong>No card, no catch, no pitch</div>
-    <div><strong>Every brick new</strong>Ordered for your house, sorted by build stage</div>
-    <div><strong>Nerdy about details</strong>The dormer, the porch, the house number</div>
+    <div><strong>Free means free</strong>No card, no account, no email drip</div>
+    <div><strong>New bricks only</strong>Nothing out of a used bin, ever</div>
+    <div><strong>Studs line up</strong>Every row on the same grid, the way it should be</div>
   </div>
 </div>
 
@@ -252,7 +255,7 @@
     <div class="freehead">
       <div class="mono" style="margin-bottom:12px">01 &middot; Free first look</div>
       <h2>Let me send you your house in bricks. Free.</h2>
-      <p class="dek" style="margin-bottom:0">This is the part I actually enjoy. Give me the address and I'll build the front of your house in bricks and email you the picture. One image, made for your place, no charge and nothing to sign up for. You don't have to want a kit to ask. Plenty of people just want to see it.</p>
+      <p class="dek" style="margin-bottom:0">This is the part I actually enjoy, which is why I do it for nothing. Give me an address and I'll work out the front of your place in bricks and email you the picture. One image, made for your house. No card, no account, no list. You don't have to want a kit to ask. Plenty of people just want to see their house as a model, and that's a perfectly good reason.</p>
     </div>
     <div class="freebox">
       <form id="freeform" novalidate>
@@ -272,7 +275,7 @@
           <div class="field">
             <label for="faddress">Your address <span class="req">*</span></label>
             <input id="faddress" name="faddress" type="text" placeholder="123 Main St, Minneapolis MN" required>
-            <div class="hint">Street, city and state is plenty. If the front of it isn't visible from the street, I'll ask you for one quick photo and that's the whole ask.</div>
+            <div class="hint">Street, city and state is plenty. If the front of your place is a hedge and a tree on street view, I'll ask you for one quick photo and that's the whole ask.</div>
           </div>
           <button class="btn submit" type="submit" id="fbtn">Send me my free brick picture</button>
           <div class="freeproof">
@@ -281,38 +284,62 @@
             <span>One email, from me</span>
             <span>No mailing list</span>
           </div>
-          <p class="fine">I make these myself, one at a time, so give me a couple of days. If you'd rather send photos or a walk-around video of the place, mention it and I'll tell you exactly what to shoot. No charge until you approve a design, and the free picture doesn't commit you to anything.</p>
+          <p class="fine">I build these myself, one at a time, in between actual builds, so give me a couple of days. If you'd rather send photos or a walk-around video of the place, say so and I'll tell you exactly what to shoot. No charge until you approve a design, and the free picture commits you to absolutely nothing.</p>
         </div>
       </form>
     </div>
   </div>
 </section>
 
+<section id="about">
+  <div class="wrap product">
+    <div>
+      <div class="mono" style="margin-bottom:12px">02 &middot; About me</div>
+      <h2>Hello. My name is Ben.</h2>
+      <p class="dek" style="margin-bottom:14px">I have been building with legos my whole life. I love designing, and I thought I would share my love for legos by bringing people's houses to life.</p>
+      <p class="dek" style="margin-bottom:14px">That's the honest version, so here's the longer one. I am not a company. There's no warehouse, no staff, no marketing department deciding what I'm allowed to say. It's a workbench, a wall of bins, and a habit I never grew out of. When someone sends me an address I get to spend an evening working out the roofline and where the porch actually sits, and then a few hours snapping it together. That is genuinely the fun part.</p>
+      <p class="dek" style="margin-bottom:14px">The nerdy part, since you asked: I sort by part first, then colour, because colour-sorting is what people do before they learn better. Everything has to sit on a real stud grid, in whole studs, so a window lands where a window can actually land instead of half a stud to the left. No floating pieces, no "close enough" connections, no smoothing things over so the picture looks nicer than the build. If the model can't be built on a table by a person with the instructions, it isn't finished.</p>
+      <p class="dek" style="margin-bottom:0">Houses are what I do, because houses are the thing people have stories about. My whole ambition here is that you look at a small plastic version of your house and make a noise somewhere between "oh" and "no way". That's it. That's the business plan.</p>
+    </div>
+    <div>
+      <div class="artslot graph">Me at the bench<br><span class="x">photo coming, I keep forgetting</span></div>
+      <div class="specs" style="margin-top:18px">
+        <div><span>Based</span><span>Minneapolis, Minnesota</span></div>
+        <div><span>Staff</span><span>One, that is the whole org chart</span></div>
+        <div><span>Building since</span><span>As long as I can remember</span></div>
+        <div><span>Sorted by</span><span>Part first, colour second</span></div>
+        <div><span>Opinions about</span><span>Stud alignment, roof pitch, plates vs tiles</span></div>
+        <div><span>Bricks used</span><span>New ones only, never a used bin</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="how">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">02 &middot; How it works</div>
-    <h2>Here's the whole thing</h2>
+    <div class="mono" style="margin-bottom:12px">03 &middot; How it works</div>
+    <h2>Here's the whole thing, no mystery</h2>
     <p class="dek">Nothing hidden. The design always comes before any money, and the first picture is on me.</p>
     <div class="steps">
       <div class="step">
         <span class="n">Step one</span>
         <h3>You send me the place</h3>
-        <p>An address, a listing link, or a few photos is enough for the free picture. If you can manage a slow walk-around video, even better, because that's what makes a real model accurate. I'll tell you exactly what to film, and it takes about a minute.</p>
+        <p>An address, a listing link, or a handful of phone photos is enough for the free picture. A slow walk-around video is even better, because that's what makes the model actually correct. I'll tell you exactly what to film. It takes about a minute and you will feel slightly silly doing it, which is normal.</p>
       </div>
       <div class="step">
         <span class="n">Step two</span>
-        <h3>I put it together in bricks</h3>
-        <p>Your house rebuilt brick by brick on a 32 by 32 base. Roofline, window spacing, the porch, the chimney, that one crooked dormer. Then I check the whole thing so nothing floats and nothing collides, because a model that falls apart mid-build is a bad evening for everybody.</p>
+        <h3>I work it out in bricks</h3>
+        <p>Your house on a 32 by 32 base. Roofline, window spacing, the porch, the chimney, that one crooked dormer. Everything snaps to a real stud grid, so no half-stud fudging and no pieces hovering in the air. Then I check the whole model: one connected build, nothing floating, nothing colliding. A model that falls apart halfway through is a bad evening for both of us.</p>
       </div>
       <div class="step">
         <span class="n">Step three</span>
         <h3>You look at it first</h3>
-        <p>You get a picture of the finished design. Tell me what's off and I fix it. Nothing is charged until you're happy with it. If it's not right at all, you walk and you owe me nothing.</p>
+        <p>You get a picture of the finished design. Tell me what's off and I fix it, and we go around until it looks like your house. Nothing is charged until you're happy with it. If it isn't the house at all, say so and we stop, no charge and no hard feelings.</p>
       </div>
       <div class="step">
         <span class="n">Step four</span>
         <h3>Then it's yours to build</h3>
-        <p>The full kit shows up sorted and bagged by stage with a printed booklet, or the digital plan lands in your inbox as a PDF with the parts list. Either way you get an evening at the table with something to show for it.</p>
+        <p>The full kit turns up sorted and bagged by build stage with a printed booklet, or the digital plan lands in your inbox as a PDF with the parts list. Either way you get an evening at the table and something to show for it at the end.</p>
       </div>
     </div>
   </div>
@@ -320,21 +347,21 @@
 
 <section id="video">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">03 &middot; If you want the best result</div>
+    <div class="mono" style="margin-bottom:12px">04 &middot; If you want the best result</div>
     <h2>A one minute lap around your house</h2>
-    <p class="dek">This is the single most useful thing you can hand me, and it costs you about a minute of walking around your own home.</p>
+    <p class="dek">This is the single most useful thing you can hand me, and it costs you one slow walk around your own home.</p>
     <div class="videoslot">
       <div class="cam">&#9654;</div>
       <div>
         <h3>One slow lap. That's it.</h3>
-        <p>Stand across the street or back far enough that the whole house fits in frame, roof included. Phone held sideways if you can. Walk the whole way around slowly, and pause for a few seconds on each side so I can actually see it.</p>
+        <p>Stand across the street, or back far enough that the whole house fits in frame with the roof included. Phone held sideways if you can manage it. Walk the whole way around slowly and pause for a few seconds on each side so I can actually see what's there.</p>
         <div class="vidlist">
           <div><b>Front, straight on.</b> Whole house, roof to foundation.</div>
           <div><b>Both sides.</b> Slow pan, no rushing.</div>
           <div><b>The back.</b> This is the side everyone forgets.</div>
           <div><b>Details.</b> Door, porch, chimney, house number.</div>
         </div>
-        <p style="margin-top:16px">Don't zoom, don't add music, don't worry about looking professional. Daylight helps. A boring, steady video is perfect. Drop it in Google Drive or iCloud and paste the link in the form. All you've got is a listing link? Send it and I'll work with it.</p>
+        <p style="margin-top:16px">Don't zoom, don't add music, don't try to make it cinematic. Daylight, steady hands, no commentary. Drop it in Google Drive or iCloud and paste the link in the form. All you've got is a listing link? Send it and I'll work with it.</p>
       </div>
     </div>
   </div>
@@ -343,9 +370,9 @@
 <section id="spec">
   <div class="wrap product">
     <div>
-      <div class="mono" style="margin-bottom:12px">04 &middot; The model</div>
+      <div class="mono" style="margin-bottom:12px">05 &middot; The model</div>
       <h2>What you actually get</h2>
-      <p class="dek">One thing, done properly. I'm not going to sell you a knife block or a phone stand. Every order gets the same real design work on the same base size, checked so it actually builds.</p>
+      <p class="dek">One thing, done properly. No knife blocks, no phone stands, no "also available in". Every order gets the same real design work on the same base size, checked so it actually builds.</p>
       <p class="dek" style="margin-bottom:0">Houses, cabins and other buildings are what I do. Pets and one-off landmarks I quote separately, because that's a different puzzle and I'd rather be honest about it than guess.</p>
     </div>
     <div class="specs">
@@ -354,24 +381,26 @@
       <div><span>Pieces</span><span>800 to 1,200</span></div>
       <div><span>Build time</span><span>Two or three evenings</span></div>
       <div><span>Colours</span><span>Matched to your photos</span></div>
+      <div><span>Grid</span><span>Whole studs, no half-stud detail</span></div>
+      <div><span>Connections</span><span>Checked, nothing floating</span></div>
       <div><span>Full kit includes</span><span>Sorted parts + printed booklet</span></div>
       <div><span>Digital plan includes</span><span>PDF instructions + parts list</span></div>
       <div><span>Bricks</span><span>Brand new, every piece</span></div>
-      <div><span>Designed by</span><span>A person, with a computer helping</span></div>
+      <div><span>Designed by</span><span>Me, with a computer helping</span></div>
     </div>
   </div>
 </section>
 
 <section id="pricing">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">05 &middot; Pricing</div>
+    <div class="mono" style="margin-bottom:12px">06 &middot; What it costs</div>
     <h2>Two ways to take it home</h2>
     <p class="dek">Same design work either way. The only question is whether I hunt down the parts or you do.</p>
     <div class="prices">
       <div class="price">
         <h3>Digital plan</h3>
         <div class="amt">$139<small>Sent to your email</small></div>
-        <div class="sub">For people who are already deep in the hobby and have bins to prove it.</div>
+        <div class="sub">For people already deep in the hobby, with bins to prove it.</div>
         <ul>
           <li>Your house designed in bricks</li>
           <li>You approve the design before delivery</li>
@@ -397,14 +426,14 @@
       </div>
     </div>
     <div class="pricenote">
-      <b>How the money works.</b> Send the address, look at the design, then decide. Nothing is charged until you approve it. I keep refining the design until it looks right. Full kits ship about two to three weeks after you approve the design, because parts have to be sourced and sorted. If you need it by a certain date, say so in the form and I'll tell you straight whether I can hit it.
+      <b>How the money works.</b> Send the address, look at the design, then decide. Nothing is charged until you approve it. I keep refining the design until it looks right. Full kits ship about two to three weeks after you approve, because parts have to be sourced and then sorted by hand, and the sorting is the slow part. If you need it by a certain date, put it in the form and I'll tell you straight whether I can hit it.
     </div>
   </div>
 </section>
 
 <section id="why">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">06 &middot; Why I do this</div>
+    <div class="mono" style="margin-bottom:12px">07 &middot; Why I do this</div>
     <h2>The houses people pick</h2>
     <p class="dek">Almost always it's a house that's about to belong to somebody else. Sometimes it's a cabin, a church, or the shop a family ran for thirty years. Same idea every time: it existed, and you'd like it back on a shelf.</p>
     <div class="moments">
@@ -423,9 +452,9 @@
 
 <section id="gallery">
   <div class="wrap">
-    <div class="mono" style="margin-bottom:12px">07 &middot; Builds</div>
+    <div class="mono" style="margin-bottom:12px">08 &middot; Builds</div>
     <h2>On the bench</h2>
-    <p class="dek">I'm new at this and I'm not going to fake a portfolio. Finished builds go up here as they're approved, with the house they came from next to the model, no filters and no renders pretending to be photos.</p>
+    <p class="dek">I'm new at this and I'm not going to fake a portfolio. Finished builds go up here as they're approved, with the house they came from next to the model. No filters, no renders pretending to be photos.</p>
     <div class="gal">
       <div class="story">
         <div class="pair"><div class="slot">Their house</div><div class="slot">In bricks</div></div>
@@ -446,7 +475,7 @@
 
 <section id="start">
   <div class="wrap narrow">
-    <div class="mono" style="margin-bottom:12px">08 &middot; The real thing</div>
+    <div class="mono" style="margin-bottom:12px">09 &middot; The real thing</div>
     <h2>Ask for the full build</h2>
     <p class="dek">This is the order form, so it asks more than the free one. If you only want the free picture, the short form near the top is all you need.</p>
     <div class="formwrap">
@@ -531,25 +560,26 @@
 
 <section id="faq">
   <div class="wrap narrow">
-    <div class="mono" style="margin-bottom:12px">09 &middot; Questions</div>
+    <div class="mono" style="margin-bottom:12px">10 &middot; Questions</div>
     <h2>Things people ask</h2>
     <details><summary>Is the free picture actually free?</summary><p>Yes. No card, no trial, no subscription, and no obligation to buy anything after. Give me the address and you get a picture of your house in bricks by email. If you never order a kit, that's completely fine. I'd rather you had something nice to look at.</p></details>
     <details><summary>Is this real LEGO?</summary><p>Brand-new building bricks, every one of them, compatible with the major brands including LEGO. Nothing comes out of a used bin and nothing comes out of my own collection. If a colour has to be substituted because a specific shade is retired, I tell you before I order. I'm not affiliated with or endorsed by any brick maker and I don't pretend to be.</p></details>
     <details><summary>What if I don't like the design?</summary><p>Then you don't pay for a kit. Changes are included and that usually sorts it. I keep going until it looks right. If it still isn't right, say so and I'll stop, no charge and no hard feelings. I'd rather lose the order than build you something you don't want.</p></details>
-    <details><summary>How accurate is the model, honestly?</summary><p>Faithful, not a survey. Roofline, proportions, window layout, porch, chimney, and whatever details you point out. There are real piece limits, so a five-window wall might become four. Anything I simplified gets called out in the design I send you, so nothing is a surprise later.</p></details>
+    <details><summary>How accurate is the model, honestly?</summary><p>Faithful, not a survey. Roofline, proportions, window layout, porch, chimney, and whatever you point at. There are real piece limits, so a five-window wall might come out as four. Anything I simplified gets called out in the design I send you, so nothing is a surprise later.</p></details>
     <details><summary>How long does it take?</summary><p>The free picture takes a couple of days, since I make them myself. For a full build, design and approval is usually a few days, depending on how many are ahead of you. Then sourcing and sorting parts, which is the slow part, call it one to two weeks. So a full kit is roughly three weeks from the day you send the house to the day it lands. If you have a hard date, put it in the form and I'll tell you honestly whether it's doable before you commit to anything. Digital plans go out by email and have no shipping window at all.</p></details>
     <details><summary>What's the difference between the PDF plan and the kit?</summary><p>The PDF plan is the instructions and the parts list. You order the parts yourself or build from what you already have. It's $139 and it's a good deal if you're the kind of person with sorted bins in the basement. The full kit is $349 with shipping inside the US included, and it's every brick, sorted into bags by build stage, with a printed booklet, so you can just sit down and build.</p></details>
     <details><summary>Can I send a Zillow link instead of photos?</summary><p>Yes, and it's a great place to start. Listing photos usually skip the sides and the back of the house though, so for the final design I'll either want a walk-around video or a fresh set of photos. I'll tell you exactly which angles are missing.</p></details>
     <details><summary>Do you ship outside the US?</summary><p>Ask first and you'll get an honest number instead of a guess. Shipping internationally is doable, it's just not something I want to promise blindly.</p></details>
-    <details><summary>Who actually makes this?</summary><p>Just me, right now. I design the house, order the parts, sort the bags and answer the emails. Every kit is checked by hand before it goes in the box, and if a piece is missing you're emailing a person, not a ticket queue. Nothing here is manufactured or drop shipped.</p></details>
+    <details><summary>Who actually makes this?</summary><p>Just me, right now. I design the house, order the parts, sort the bags and answer the emails. Every kit is checked by hand before it goes in the box, and if a piece is missing you're emailing a person with a workbench, not a ticket queue. Nothing here is manufactured or drop shipped.</p></details>
+    <details><summary>Can I come see one?</summary><p>If you're in the Twin Cities, ask. I'm not going to pretend there's a showroom, because there isn't, but I'm happy to show you whatever's on the bench and talk about roof pitches for longer than you want me to.</p></details>
   </div>
 </section>
 
 <section id="policies">
   <div class="wrap pol">
-    <div class="mono" style="margin-bottom:12px">10 &middot; The fine print</div>
+    <div class="mono" style="margin-bottom:12px">11 &middot; The fine print</div>
     <h2>Policies, in plain English</h2>
-    <p class="dek">No charge until you approve a design, and the free picture never costs anything. Here's exactly how ordering, shipping, changes and refunds work. Last updated November 30, 2026.</p>
+    <p class="dek">No charge until you approve a design, and the free picture never costs anything. Here's exactly how ordering, shipping, changes and refunds work. Last updated December 8, 2026.</p>
 
     <h3><span>01</span>Design approval comes first</h3>
     <p>Every build starts with a design, and I send it to you as a picture. <b>You pay for the build only after you approve that design.</b> A reply saying "approved" is enough. That's what starts production.</p>
@@ -572,7 +602,7 @@
     <div class="box"><p>If a deadline is at risk because of something on my end, you hear it from me before the deadline, not after. Then you choose: wait, switch to the digital plan, or cancel for a full refund.</p></div>
 
     <h3><span>04</span>Missing or damaged parts</h3>
-    <p>Every kit gets packed by hand and checked against the parts list. If something's missing or shows up cracked, tell me within 30 days with a photo and I'll ship the replacement at my cost. Please don't mail back a single brick, that's just postage for everybody.</p>
+    <p>Every kit gets packed by hand and checked against the parts list. If something's missing or shows up cracked, tell me within 30 days with a photo and I'll ship the piece out, no argument and no postage from you.</p>
 
     <h3><span>05</span>Cancellations and refunds</h3>
     <ul>
@@ -607,10 +637,11 @@
       </div>
       <div>
         <h4>The shop</h4>
+        <a href="#about">About me</a>
         <a href="#free">Free brick preview</a>
         <a href="#how">How it works</a>
         <a href="#video">How to film the video</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#pricing">What it costs</a>
         <a href="#start">Ask for the full build</a>
       </div>
       <div>
@@ -624,6 +655,7 @@
     </div>
   </div>
 </footer>
+
 
 <script>
 window.BIB_PIXEL_ID = "1117990554300259";
@@ -778,3 +810,4 @@ window.BIB_PIXEL_ID = "1117990554300259";
 })();
 </script>
 </body>
+</html>

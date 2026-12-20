@@ -8,11 +8,11 @@
 <meta property="og:title" content="Built in Brick | Your house, in bricks">
 <meta property="og:description" content="Send me an address and I'll send back a free picture of your house in bricks. One guy, one workbench, no charge.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f6f1e7'/><rect x='6' y='13' width='9' height='5' fill='%23b5503a'/><rect x='16' y='13' width='10' height='5' fill='%232c2a26'/><rect x='6' y='19' width='13' height='5' fill='%232c2a26'/><rect x='20' y='19' width='6' height='5' fill='%23b5503a'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2303203D'/><rect x='6' y='13' width='9' height='5' fill='%23EB2F33'/><rect x='16' y='13' width='10' height='5' fill='%23639CC5'/><rect x='6' y='19' width='13' height='5' fill='%23639CC5'/><rect x='20' y='19' width='6' height='5' fill='%23EB2F33'/></svg>">
 <style>
   :root{
-    --paper:#f6f1e7; --card:#fffcf6; --ink:#2c2a26; --soft:#6b6459; --dim:#9a9184;
-    --line:#e2d8c7; --brick:#b5503a; --brick-dark:#96402e;
+    --paper:#03203D; --card:#062B4C; --field:#04223C; --ink:#D8E7F3; --soft:#639CC5; --dim:#8FBBD7;
+    --line:#12395C; --accent:#EB2F33; --accent-dark:#C4262A;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -23,28 +23,28 @@
   .wrap{max-width:940px;margin:0 auto;padding:0 24px}
   .mono{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
 
-  header{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(3,32,61,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:18px}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
   .mark{width:26px;height:26px;flex:0 0 26px}
   .logo b{font-size:17px;font-weight:800}
-  .logo b i{color:var(--brick);font-style:normal}
+  .logo b i{color:var(--accent);font-style:normal}
   nav.links{display:flex;align-items:center;gap:20px}
   nav.links a{color:var(--soft);text-decoration:none;font-size:14px;font-weight:600}
   nav.links a:hover{color:var(--ink)}
-  .navcta{background:var(--brick);color:#fff !important;padding:9px 16px;border-radius:6px;font-weight:700}
-  .navcta:hover{background:var(--brick-dark)}
+  .navcta{background:var(--accent);color:#03203D !important;padding:9px 16px;border-radius:6px;font-weight:700}
+  .navcta:hover{background:var(--accent-dark)}
 
   .hero{padding:70px 0 0;text-align:center}
   .hero .inner{max-width:660px;margin:0 auto}
   h1{font-size:clamp(38px,6vw,62px)}
-  h1 em{color:var(--brick);font-style:normal}
+  h1 em{color:var(--accent);font-style:normal}
   .lead{font-size:19px;color:var(--soft);margin-top:20px}
   .btns{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
-  .btn{display:inline-block;background:var(--brick);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 24px;border-radius:6px;border:1px solid var(--brick)}
-  .btn:hover{background:var(--brick-dark);border-color:var(--brick-dark)}
-  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn.ghost:hover{background:var(--card);border-color:var(--dim)}
+  .btn{display:inline-block;background:var(--accent);color:#03203D;text-decoration:none;font-weight:800;font-size:16px;padding:14px 24px;border-radius:6px;border:1px solid var(--accent)}
+  .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(99,156,197,.5)}
+  .btn.ghost:hover{background:var(--card);border-color:var(--soft)}
   .heroimg{margin-top:52px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
   .heroimg img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
   .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:11px 16px;border-top:1px solid var(--line)}
@@ -60,30 +60,31 @@
   .abouttext p{color:var(--soft);margin-top:14px}
   .abouttext p strong{color:var(--ink);font-weight:600}
   .photoslot{max-width:300px;margin-top:28px;aspect-ratio:1/1;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:2;background:var(--card)}
-  .photoslot span{color:var(--brick)}
+  .photoslot span{color:var(--accent)}
 
   form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;margin-top:32px;text-align:left}
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .field{margin-bottom:16px}
   .field:last-of-type{margin-bottom:0}
   label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
-  .req{color:var(--brick)}
+  .req{color:var(--accent)}
   .opt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:400}
-  input,select,textarea{width:100%;font:inherit;font-size:15.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 13px}
-  input:focus,select:focus,textarea:focus{outline:2px solid #eccfc2;outline-offset:1px;border-color:var(--brick)}
+  input,select,textarea{width:100%;font:inherit;font-size:15.5px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:12px 13px}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(235,47,51,.55);outline-offset:1px;border-color:var(--accent)}
   textarea{min-height:96px;resize:vertical}
+  option{background:#062B4C;color:#D8E7F3}
   .hint{font-size:12.5px;color:var(--dim);margin-top:6px}
   form .btn{width:100%;text-align:center;margin-top:20px;cursor:pointer;font-family:inherit}
   form .btn:disabled{opacity:.6;cursor:default}
   .fine{font-size:12.5px;color:var(--dim);margin-top:14px;text-align:center}
   .hp{position:absolute;left:-9999px}
   .amsg{display:none;margin-bottom:16px;padding:12px 14px;border-radius:6px;font-size:14.5px}
-  .amsg.ok{display:block;background:#eef3e9;border:1px solid #cdd9c2;color:#41523a}
-  .amsg.err{display:block;background:#fbf0ea;border:1px solid #eccfc2;color:#8a3d28}
+  .amsg.ok{display:block;background:rgba(99,156,197,.12);border:1px solid rgba(99,156,197,.45);color:#D8E7F3}
+  .amsg.err{display:block;background:rgba(235,47,51,.12);border:1px solid rgba(235,47,51,.5);color:#D8E7F3}
 
   .prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
   .price{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px}
-  .price.hi{border-color:var(--brick)}
+  .price.hi{border-color:var(--accent)}
   .price h3{font-size:17px}
   .amt{font-size:34px;font-weight:800;margin-top:6px}
   .amt small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-top:4px}
@@ -94,19 +95,19 @@
   details{border-bottom:1px solid var(--line);padding:16px 0}
   details summary{font-weight:700;cursor:pointer;font-size:16px;list-style:none}
   details summary::-webkit-details-marker{display:none}
-  details summary::before{content:"+";color:var(--brick);font-weight:800;margin-right:10px}
+  details summary::before{content:"+";color:var(--accent);font-weight:800;margin-right:10px}
   details[open] summary::before{content:"\2212"}
   details p{color:var(--soft);font-size:15px;margin-top:10px;padding-left:22px}
 
   footer{border-top:1px solid var(--line);padding:40px 0 52px;background:var(--card)}
   .fgrid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
   .fbrand b{font-size:16px}
-  .fbrand b i{color:var(--brick);font-style:normal}
+  .fbrand b i{color:var(--accent);font-style:normal}
   .fbrand p{font-size:14px;color:var(--soft);margin-top:6px;max-width:34ch}
   .flinks{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
   .flinks a{text-decoration:none}
   .flinks a:hover{color:var(--ink)}
-  .dis{margin-top:28px;font-size:12px;line-height:1.6;color:#8d8375}
+  .dis{margin-top:28px;font-size:12px;line-height:1.6;color:#7FA8C6}
 
   @media(max-width:720px){
     .nav{padding:12px 0}
@@ -125,10 +126,10 @@
   <div class="wrap nav">
     <a class="logo" href="#top">
       <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
-        <rect x="1" y="9" width="12" height="6" rx="1" fill="#b5503a"/>
-        <rect x="15" y="9" width="12" height="6" rx="1" fill="#2c2a26"/>
-        <rect x="1" y="17" width="16" height="6" rx="1" fill="#2c2a26"/>
-        <rect x="19" y="17" width="8" height="6" rx="1" fill="#b5503a"/>
+        <rect x="1" y="9" width="12" height="6" rx="1" fill="#EB2F33"/>
+        <rect x="15" y="9" width="12" height="6" rx="1" fill="#639CC5"/>
+        <rect x="1" y="17" width="16" height="6" rx="1" fill="#639CC5"/>
+        <rect x="19" y="17" width="8" height="6" rx="1" fill="#EB2F33"/>
       </svg>
       <b>Built in <i>Brick</i></b>
     </a>

@@ -6,11 +6,11 @@
 <title>Policies | Built in Brick</title>
 <meta name="description" content="How ordering, shipping, changes and refunds work at Built in Brick.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f6f1e7'/><rect x='6' y='13' width='9' height='5' fill='%23b5503a'/><rect x='16' y='13' width='10' height='5' fill='%232c2a26'/><rect x='6' y='19' width='13' height='5' fill='%232c2a26'/><rect x='20' y='19' width='6' height='5' fill='%23b5503a'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2303203D'/><rect x='6' y='13' width='9' height='5' fill='%23EB2F33'/><rect x='16' y='13' width='10' height='5' fill='%23639CC5'/><rect x='6' y='19' width='13' height='5' fill='%23639CC5'/><rect x='20' y='19' width='6' height='5' fill='%23EB2F33'/></svg>">
 <style>
   :root{
-    --paper:#f6f1e7; --card:#fffcf6; --ink:#2c2a26; --soft:#6b6459; --dim:#9a9184;
-    --line:#e2d8c7; --brick:#b5503a; --brick-dark:#96402e;
+    --paper:#03203D; --card:#062B4C; --field:#04223C; --ink:#D8E7F3; --soft:#639CC5; --dim:#8FBBD7;
+    --line:#12395C; --accent:#EB2F33; --accent-dark:#C4262A;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
@@ -19,19 +19,19 @@
   a{color:inherit}
   .wrap{max-width:760px;margin:0 auto;padding:0 24px}
   .mono{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
-  header{border-bottom:1px solid var(--line);background:rgba(246,241,231,.95);position:sticky;top:0;z-index:50}
+  header{border-bottom:1px solid var(--line);background:rgba(3,32,61,.92);position:sticky;top:0;z-index:50}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:18px}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
   .mark{width:26px;height:26px;flex:0 0 26px}
   .logo b{font-size:17px;font-weight:800}
-  .logo b i{color:var(--brick);font-style:normal}
+  .logo b i{color:var(--accent);font-style:normal}
   .back{font-size:14px;font-weight:600;color:var(--soft);text-decoration:none}
   .back:hover{color:var(--ink)}
   main{padding:60px 0 80px}
   h1{font-size:clamp(30px,5vw,42px)}
   .dek{color:var(--soft);margin-top:14px}
   h2{font-size:18px;margin-top:36px}
-  h2 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--brick);margin-right:10px}
+  h2 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent);margin-right:10px}
   p{margin-top:10px;color:var(--soft);font-size:16px}
   p b{color:var(--ink)}
   ul{margin:10px 0 0 20px;color:var(--soft);font-size:16px}
@@ -39,8 +39,8 @@
   .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-top:14px}
   .box p{margin:0}
   footer{border-top:1px solid var(--line);padding:28px 0 44px;background:var(--card)}
-  .dis{font-size:12px;line-height:1.6;color:#8d8375}
-  a.mail{color:var(--brick);font-weight:600}
+  .dis{font-size:12px;line-height:1.6;color:#7FA8C6}
+  a.mail{color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
@@ -48,10 +48,10 @@
   <div class="wrap nav">
     <a class="logo" href="./">
       <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
-        <rect x="1" y="9" width="12" height="6" rx="1" fill="#b5503a"/>
-        <rect x="15" y="9" width="12" height="6" rx="1" fill="#2c2a26"/>
-        <rect x="1" y="17" width="16" height="6" rx="1" fill="#2c2a26"/>
-        <rect x="19" y="17" width="8" height="6" rx="1" fill="#b5503a"/>
+        <rect x="1" y="9" width="12" height="6" rx="1" fill="#EB2F33"/>
+        <rect x="15" y="9" width="12" height="6" rx="1" fill="#639CC5"/>
+        <rect x="1" y="17" width="16" height="6" rx="1" fill="#639CC5"/>
+        <rect x="19" y="17" width="8" height="6" rx="1" fill="#EB2F33"/>
       </svg>
       <b>Built in <i>Brick</i></b>
     </a>
